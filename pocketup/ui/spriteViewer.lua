@@ -44,7 +44,7 @@ function scene_viewsprite(pathImage, nameImage)
         Runtime:removeEventListener('touch', touchBg)
         display.remove(groupScene)
         app.scenes["scripts"][1].alpha = 1
-        display.setDefault("background", 4/255, 34/255, 44/255)
+        display.setDefault("background", 17/255, 24/255, 39/255)
         funBack = oldFunBack
     end
 end

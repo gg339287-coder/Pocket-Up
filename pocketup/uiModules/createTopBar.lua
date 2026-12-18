@@ -40,7 +40,7 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
 		return(true)
 	end)
 	rectTopBar.anchorY = 0
-	rectTopBar:setFillColor(0, 43/255, 59/255)
+	rectTopBar:setFillColor(17/255, 24/255, 39/255)
 	local buttonBack = display.newImage("images/back.png")
 	buttonBack.x, buttonBack.y, buttonBack.width, buttonBack.height = CENTER_X-(isHorizontal and display.contentHeight or display.contentWidth)/2.3,rectTopBar.y+rectTopBar.height/2, rectTopBar.height/1.5, rectTopBar.height/1.5
 	local circleTouchBack = display.newCircle(buttonBack.x, buttonBack.y, buttonBack.height/2)

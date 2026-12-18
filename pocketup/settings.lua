@@ -138,7 +138,7 @@ app.idProject = nil
 app.nmProject = nil
 app.idScene = nil
 app.idObject = nil
-display.setDefault("background", 4/255, 34/255, 44/255)
+display.setDefault("background", 17/255, 24/255, 39/255)
 app.scene = nil
 
 ---------------------------------------------------

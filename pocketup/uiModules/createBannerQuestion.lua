@@ -30,7 +30,7 @@ app.cerberus.newBannerQuestion = function(header, funEditingEnd, no, yes)
 	app.scenes[app.scene][((app.scene=="scripts" or app.scene == 'categoryScripts') and 1 or #app.scenes[app.scene])]:insert(group)
 	local rect = display.newRoundedRect(CENTER_X, CENTER_Y, display.contentWidth/1.16, 0, app.roundedRect)
 	rect.anchorY=0,
-	rect:setFillColor(66/255, 66/255, 66/255)
+	rect:setFillColor(34/255, 47/255, 61/255)
 	group:insert(rect)
 
 	backgroundBlackAlpha.alpha = 0
@@ -51,7 +51,7 @@ app.cerberus.newBannerQuestion = function(header, funEditingEnd, no, yes)
 
 
 	local textButtonOk = display.newText(yes, 0, 0, nil, app.fontSize1)
-	textButtonOk:setFillColor(171/255, 219/255, 241/255)
+	textButtonOk:setFillColor(190/255, 205/255, 220/255)
 	local rectButtonOk = display.newRoundedRect(CENTER_X+textHeader.width/2, textHeader.y+textHeader.height+display.contentWidth/7.5, textButtonOk.width+display.contentWidth/10, textButtonOk.height+display.contentWidth/30, app.roundedRect)
 	rectButtonOk.anchorX, rectButtonOk.anchorY = 1, 0
 	textButtonOk.x, textButtonOk.y = rectButtonOk.x-rectButtonOk.width/2, rectButtonOk.y+rectButtonOk.height/2
@@ -59,7 +59,7 @@ app.cerberus.newBannerQuestion = function(header, funEditingEnd, no, yes)
 	group:insert(rectButtonOk)
 	group:insert(textButtonOk)
 	local textButtonCancel = display.newText(no, 0, 0, nil, app.fontSize1)
-	textButtonCancel:setFillColor(171/255, 219/255, 241/255)
+	textButtonCancel:setFillColor(190/255, 205/255, 220/255)
 	local rectButtonCancel = display.newRoundedRect(rectButtonOk.x-rectButtonOk.width-display.contentWidth/40, rectButtonOk.y, textButtonCancel.width+display.contentWidth/20, textButtonCancel.height+display.contentWidth/30, app.roundedRect)
 	rectButtonCancel.anchorX, rectButtonCancel.anchorY = 1, 0
 	textButtonCancel.x, textButtonCancel.y = rectButtonCancel.x-rectButtonCancel.width/2, rectButtonCancel.y+rectButtonCancel.height/2
@@ -74,11 +74,11 @@ app.cerberus.newBannerQuestion = function(header, funEditingEnd, no, yes)
 	local touchNoTouch = nil
 	local function touchEditingEnd(event)
 		if (event.phase=="began") then
-			event.target:setFillColor(99/255, 99/255, 99/255)
+			event.target:setFillColor(48/255, 68/255, 88/255)
 		elseif (event.phase=="moved") then
-			event.target:setFillColor(66/255, 66/255, 66/255)
+			event.target:setFillColor(34/255, 47/255, 61/255)
 		else
-			event.target:setFillColor(66/255, 66/255, 66/255)
+			event.target:setFillColor(34/255, 47/255, 61/255)
 			rectButtonOk:removeEventListener("touch", touchEditingEnd)
 			rectButtonCancel:removeEventListener("touch", touchEditingEnd)
 			backgroundBlackAlpha:removeEventListener("touch",touchNoTouch)

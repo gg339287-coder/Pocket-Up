@@ -1,6 +1,9 @@
 name: Build Frostbyte Engine APK
 
 on:
+  push:
+    branches:
+      - frostbyte-ui-redesign
   workflow_dispatch:
     inputs:
       appVersion:

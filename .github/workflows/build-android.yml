@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           build_number="${SOLAR2D_BUILD##*.}"
-          if [[ ! "$SOLAR2D_BUILD" =~ ^[0-9]{4}\\.[0-9]+$ ]]; then
+          if [[ ! "$SOLAR2D_BUILD" =~ ^[0-9]{4}\.[0-9]+$ ]]; then
             echo "Solar2D build must look like 2026.3739"
             exit 1
           fi

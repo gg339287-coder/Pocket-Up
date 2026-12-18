@@ -502,7 +502,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                                                 local rect = display.newRoundedRect(CENTER_X, CENTER_Y,
                                                     display.contentWidth / 1.08, 0, app.roundedRect)
                                                 rect.anchorY = 0,
-                                                    rect:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                                    rect:setFillColor(38 / 255, 50 / 255, 64 / 255)
                                                 group:insert(rect)
 
                                                 backgroundBlackAlpha.alpha = 0
@@ -579,7 +579,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                                                 rectButtonOk.anchorX, rectButtonOk.anchorY = 1, 0
                                                 textButtonOk.x, textButtonOk.y = rectButtonOk.x - rectButtonOk.width / 2,
                                                     rectButtonOk.y + rectButtonOk.height / 2
-                                                rectButtonOk:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                                rectButtonOk:setFillColor(38 / 255, 50 / 255, 64 / 255)
                                                 miniGroupBottom:insert(rectButtonOk)
                                                 miniGroupBottom:insert(textButtonOk)
                                                 local textButtonCancel = display.newText(app.words[17], 0, 0, nil,
@@ -593,7 +593,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                                                 textButtonCancel.x, textButtonCancel.y =
                                                 rectButtonCancel.x - rectButtonCancel.width / 2,
                                                     rectButtonCancel.y + rectButtonCancel.height / 2
-                                                rectButtonCancel:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                                rectButtonCancel:setFillColor(38 / 255, 50 / 255, 64 / 255)
                                                 miniGroupBottom:insert(rectButtonCancel)
                                                 miniGroupBottom:insert(textButtonCancel)
 
@@ -675,9 +675,9 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                                                         if (event.phase == "began") then
                                                             event.target:setFillColor(99 / 255, 99 / 255, 99 / 255)
                                                         elseif (event.phase == "moved") then
-                                                            event.target:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                                            event.target:setFillColor(38 / 255, 50 / 255, 64 / 255)
                                                         else
-                                                            event.target:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                                            event.target:setFillColor(38 / 255, 50 / 255, 64 / 255)
                                                             native.setKeyboardFocus(nil)
                                                             input.isEditable = false
                                                             rectButtonOk:removeEventListener("touch", touchEditingEnd)
@@ -903,13 +903,13 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                                 local buttonsFunctions = {}
                                 local function touchAnswerFunction(event)
                                     if (event.phase == "began") then
-                                        event.target:setFillColor(55 / 255, 55 / 255, 55 / 255)
+                                        event.target:setFillColor(48 / 255, 65 / 255, 82 / 255)
                                     elseif (event.phase == "moved" and (math.abs(event.x - event.xStart) > 20 or math.abs(event.y - event.yStart) > 20)) then
-                                        event.target:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                                        event.target:setFillColor(29 / 255, 40 / 255, 52 / 255)
                                         scrollfunctions:takeFocus(event)
                                     elseif (event.phase == "ended") then
                                         isBlockTouchBlock = false
-                                        event.target:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                                        event.target:setFillColor(29 / 255, 40 / 255, 52 / 255)
                                         functionOnComplete(event.target.answer)
                                         for i = 1, #buttonsFunctions do
                                             buttonsFunctions[i]:removeEventListener("touch", touchAnswerFunction)
@@ -932,7 +932,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                                     local button = display.newRect(0, display.contentWidth / 8 * (i - 1),
                                         scrollfunctions.width, display.contentWidth / 8)
                                     button.anchorX, button.anchorY = 0, 0
-                                    button:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                                    button:setFillColor(29 / 255, 40 / 255, 52 / 255)
                                     button:addEventListener("touch", touchAnswerFunction)
                                     group:insert(button)
                                     local header = display.newText(tableAnswers[i][1], display.contentWidth / 50,
@@ -1230,7 +1230,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                             group.alpha = 0
                             local rect = display.newRect(CENTER_X, CENTER_Y, display.contentWidth / 1.1, 0)
                             rect.anchorY = 0
-                            rect:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                            rect:setFillColor(38 / 255, 50 / 255, 64 / 255)
                             group:insert(rect)
 
                             local block = createBlock(blocks[event.target.id])
@@ -1259,11 +1259,11 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                             local funTouchNoTouch = nil
                             local function funTouchButton(event)
                                 if (event.phase == "began") then
-                                    event.target:setFillColor(72 / 255, 72 / 255, 72 / 255)
+                                    event.target:setFillColor(58 / 255, 73 / 255, 89 / 255)
                                 elseif (event.phase == "moved") then
-                                    event.target:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                    event.target:setFillColor(38 / 255, 50 / 255, 64 / 255)
                                 else
-                                    event.target:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                    event.target:setFillColor(38 / 255, 50 / 255, 64 / 255)
 
                                     if (event.target.nameFunction == "off") then
                                         local onOrOff = blocks[tBlock.id][3]
@@ -1500,7 +1500,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                                     containerBlock.y + containerBlock.height / 2 + display.contentWidth / 8 * (i - 0.5),
                                     rect.width, display.contentWidth / 8)
                                 button.nameFunction = arrayButtons[i][2]
-                                button:setFillColor(66 / 255, 66 / 255, 66 / 255)
+                                button:setFillColor(38 / 255, 50 / 255, 64 / 255)
                                 button:addEventListener("touch", funTouchButton)
                                 group:insert(button)
                                 local header = display.newText(arrayButtons[i][1], button.x - button.width / 2.3,
@@ -1914,7 +1914,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                 buttons[i] = display.newRect(0, display.contentWidth / 7 * (i - 1), display.contentWidth / 1.5,
                     display.contentWidth / 7)
                 buttons[i].anchorX, buttons[i].anchorY = 1, 0
-                buttons[i]:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                buttons[i]:setFillColor(29 / 255, 40 / 255, 52 / 255)
                 groupMenu:insert(buttons[i])
                 buttons[i].typeFunction = arrayButtonsFunctions[i][2]
                 buttons[i]:addEventListener("touch", touchTypeFunction)
@@ -2228,7 +2228,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                     buttons[i] = display.newRect(0, display.contentWidth / 7 * (i - 1), display.contentWidth / 1.8,
                         display.contentWidth / 7)
                     buttons[i].anchorX, buttons[i].anchorY = 1, 0
-                    buttons[i]:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                    buttons[i]:setFillColor(29 / 255, 40 / 255, 52 / 255)
                     groupMenu:insert(buttons[i])
                     buttons[i].typeFunction = arrayButtonsFunctions[i][2]
                     buttons[i]:addEventListener("touch", touchTypeFunction)
@@ -2266,7 +2266,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
         local isMoveSlot = false
         local function touchOpenImage(event)
             if (event.phase == "began") then
-                event.target:setFillColor(23 / 255, 91 / 255, 114 / 255)
+                event.target:setFillColor(48 / 255, 65 / 255, 82 / 255)
                 display.getCurrentStage():setFocus(event.target, event.id)
                 isTimerMoveSlot = true
                 timerMoveSlot = timer.performWithDelay(250, function()
@@ -2607,7 +2607,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                 buttons[i] = display.newRect(0, display.contentWidth / 7 * (i - 1), display.contentWidth / 1.5,
                     display.contentWidth / 7)
                 buttons[i].anchorX, buttons[i].anchorY = 1, 0
-                buttons[i]:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                buttons[i]:setFillColor(29 / 255, 40 / 255, 52 / 255)
                 groupMenu:insert(buttons[i])
                 buttons[i].typeFunction = arrayButtonsFunctions[i][2]
                 buttons[i]:addEventListener("touch", touchTypeFunction)
@@ -2810,7 +2810,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                     buttons[i] = display.newRect(0, display.contentWidth / 7 * (i - 1), display.contentWidth / 1.8,
                         display.contentWidth / 7)
                     buttons[i].anchorX, buttons[i].anchorY = 1, 0
-                    buttons[i]:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                    buttons[i]:setFillColor(29 / 255, 40 / 255, 52 / 255)
                     groupMenu:insert(buttons[i])
                     buttons[i].typeFunction = arrayButtonsFunctions[i][2]
                     buttons[i]:addEventListener("touch", touchTypeFunction)
@@ -2850,7 +2850,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
 
         local function touchOpenImage(event)
             if (event.phase == "began") then
-                event.target:setFillColor(23 / 255, 91 / 255, 114 / 255)
+                event.target:setFillColor(48 / 255, 65 / 255, 82 / 255)
                 display.getCurrentStage():setFocus(event.target, event.id)
                 isTimerMoveSlot = true
                 timerMoveSlot = timer.performWithDelay(250, function()
@@ -3192,7 +3192,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
                     buttons[i] = display.newRect(0, display.contentWidth / 7 * (i - 1), display.contentWidth / 1.8,
                         display.contentWidth / 7)
                     buttons[i].anchorX, buttons[i].anchorY = 1, 0
-                    buttons[i]:setFillColor(48 / 255, 48 / 255, 48 / 255)
+                    buttons[i]:setFillColor(29 / 255, 40 / 255, 52 / 255)
                     groupMenu:insert(buttons[i])
                     buttons[i].typeFunction = arrayButtonsFunctions[i][2]
                     buttons[i]:addEventListener("touch", touchTypeFunction)
@@ -3233,7 +3233,7 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
         local objectPlay
         local function touchVideo(event)
             if (event.phase == "began") then
-                event.target:setFillColor(23 / 255, 91 / 255, 114 / 255)
+                event.target:setFillColor(48 / 255, 65 / 255, 82 / 255)
                 display.getCurrentStage():setFocus(event.target, event.id)
                 isTimerMoveSlot = true
                 timerMoveSlot = timer.performWithDelay(250, function()

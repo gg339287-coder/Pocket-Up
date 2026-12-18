@@ -85,8 +85,8 @@ inputName:addEventListener("userInput", function (event)
             inputName:setSelection(0, plugins.utf8.len(inputName.text))
         end
         if (errorName.text=="") then
-            headerName:setFillColor(171/255, 219/255, 241/255)
-            rectInputName:setFillColor(171/255, 219/255, 241/255)
+            headerName:setFillColor(190/255, 205/255, 220/255)
+            rectInputName:setFillColor(190/255, 205/255, 220/255)
         end
     elseif (event.phase=="editing") then
         if (event.text:gsub("^%s+", ""):gsub("%s+$", "")=="") then
@@ -99,8 +99,8 @@ inputName:addEventListener("userInput", function (event)
             rectInputName:setFillColor(1, 113/255, 67/255)
         else
             errorName.text = ""
-            headerName:setFillColor(171/255, 219/255, 241/255)
-            rectInputName:setFillColor(171/255, 219/255, 241/255)
+            headerName:setFillColor(190/255, 205/255, 220/255)
+            rectInputName:setFillColor(190/255, 205/255, 220/255)
             allProjects[idSlotProject][1] = event.text:gsub("^%s+", ""):gsub("%s+$", "")
             funsP["записать сс сохранение"]("список проектов", plugins.json.encode(allProjects))
         end
@@ -186,8 +186,8 @@ local function editingInput(event)
         if (event.text~="") then
             event.target:setSelection(0, plugins.utf8.len(event.target.text))
         end
-        event.target.header:setFillColor(171/255, 219/255, 241/255)
-        event.target.rect:setFillColor(171/255, 219/255, 241/255)
+        event.target.header:setFillColor(190/255, 205/255, 220/255)
+        event.target.rect:setFillColor(190/255, 205/255, 220/255)
     elseif (event.phase=="editing") then
         optionsProject[event.target.nameSave] = event.text
         funsP["записать сохранение"](idProject.."/options", plugins.json.encode(optionsProject))
@@ -231,7 +231,7 @@ end
 miniGroup3:insert(checkboxAspectRatio1)
 local checkboxAspectRatio2alpha = display.newCircle(checkboxAspectRatio1.x+checkboxAspectRatio1.width/4*(optionsProject.aspectRatio and 1 or -1), checkboxAspectRatio1.y, checkboxAspectRatio1.height*1.25)
 if (optionsProject.aspectRatio) then
-    checkboxAspectRatio2alpha:setFillColor(171/255, 219/255, 241/255,0.25)
+    checkboxAspectRatio2alpha:setFillColor(190/255, 205/255, 220/255,0.25)
 else
     checkboxAspectRatio2alpha:setFillColor(1,1,1,0.25)
 end
@@ -239,7 +239,7 @@ checkboxAspectRatio2alpha.xScale, checkboxAspectRatio2alpha.yScale, checkboxAspe
 miniGroup3:insert(checkboxAspectRatio2alpha)
 local checkboxAspectRatio2 = display.newCircle(checkboxAspectRatio2alpha.x, checkboxAspectRatio2alpha.y, checkboxAspectRatio1.height/1.5)
 if (optionsProject.aspectRatio) then
-    checkboxAspectRatio2:setFillColor(171/255, 219/255, 241/255)
+    checkboxAspectRatio2:setFillColor(190/255, 205/255, 220/255)
 else
     checkboxAspectRatio2:setFillColor(185/255,185/255,185/255)
 end
@@ -264,8 +264,8 @@ buttonIsAspectRatio:addEventListener("touch", function (event)
         transition.to(checkboxAspectRatio2, { time=200, x=checkboxAspectRatio1.x+checkboxAspectRatio1.width/4*plusOrMinus, transition=easing.inOutSine})
         if (optionsProject.aspectRatio) then
             checkboxAspectRatio1:setFillColor(53/255,91/255,104/255)
-            checkboxAspectRatio2:setFillColor(171/255, 219/255, 241/255)
-            checkboxAspectRatio2alpha:setFillColor(171/255, 219/255, 241/255,0.25)
+            checkboxAspectRatio2:setFillColor(190/255, 205/255, 220/255)
+            checkboxAspectRatio2alpha:setFillColor(190/255, 205/255, 220/255,0.25)
         else
             checkboxAspectRatio1:setFillColor(81/255,101/255,108/255)
             checkboxAspectRatio2:setFillColor(185/255,185/255,185/255)

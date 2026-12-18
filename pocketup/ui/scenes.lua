@@ -36,7 +36,7 @@ function scene_scenes(idProject, nameProjectScenes)
 	local isTimerMoveSlot = false
 	local function touchSlotOpenScene(event)
 		if (event.phase=="began") then
-			event.target:setFillColor(23/255,91/255,114/255)
+			event.target:setFillColor(48/255,68/255,88/255)
 
 			if (isBackScene=="back") then
 				isTimerMoveSlot = true
@@ -60,7 +60,7 @@ function scene_scenes(idProject, nameProjectScenes)
 
 			if (not isMoveSlot) then
 				scrollProjects:takeFocus(event)
-				event.target:setFillColor(0, 71/255, 93/255)
+				event.target:setFillColor(34/255, 47/255, 61/255)
 			else
 				local xS, yS = scrollProjects:getContentPosition()
 				local groupSlot = event.target.myGroup
@@ -84,7 +84,7 @@ function scene_scenes(idProject, nameProjectScenes)
 			end
 
 		elseif (event.phase~="moved") then
-			event.target:setFillColor(0, 71/255, 93/255)
+			event.target:setFillColor(34/255, 47/255, 61/255)
 			display.getCurrentStage():setFocus(event.target, nil)
 
 			if (isTimerMoveSlot and isBackScene=="back") then
@@ -196,11 +196,11 @@ function scene_scenes(idProject, nameProjectScenes)
 						buttonRect.idSlot = iSlot
 						arraySlots[iSlot] = buttonRect
 						buttonRect.anchorX = 0
-						buttonRect:setFillColor(0, 71/255, 93/255)
+						buttonRect:setFillColor(34/255, 47/255, 61/255)
 						groupScene:insert(buttonRect)
 						local strokeIcon = display.newRect(buttonRect.x+buttonRect.height*0.9, buttonRect.y, buttonRect.height/1.3, buttonRect.height/1.4)
 						strokeIcon.strokeWidth = 3
-						strokeIcon:setStrokeColor(171/255, 219/255, 241/255)
+						strokeIcon:setStrokeColor(190/255, 205/255, 220/255)
 						strokeIcon:setFillColor(0,0,0,0)
 						groupScene:insert(strokeIcon)
 						local containerIcon = display.newContainer(strokeIcon.width, strokeIcon.height)
@@ -226,14 +226,14 @@ function scene_scenes(idProject, nameProjectScenes)
 							fontSize = app.fontSize0
 						})
 						nameProject.anchorX = 0
-						nameProject:setFillColor(171/255, 219/255, 241/255)
+						nameProject:setFillColor(190/255, 205/255, 220/255)
 						groupScene:insert(nameProject)
 
 						local menuProject = display.newImage("images/menu.png")
 						menuProject.slot = buttonRect
 						menuProject:addEventListener("touch", touchMenuSlot)
 						menuProject.x, menuProject.y, menuProject.width, menuProject.height = buttonRect.x+buttonRect.width/1.11, buttonRect.y, buttonRect.height/4.5, buttonRect.height/4.5
-						menuProject:setFillColor(171/255, 219/255, 241/255)
+						menuProject:setFillColor(190/255, 205/255, 220/255)
 						groupScene:insert(menuProject)
 
 						local menu2Project = display.newImage("images/menu2.png")
@@ -331,7 +331,7 @@ function scene_scenes(idProject, nameProjectScenes)
 			for i=1, #arrayButtonsFunctions do
 				buttons[i] = display.newRect(0, display.contentWidth/7*(i-1), display.contentWidth/1.8, display.contentWidth/7)
 				buttons[i].anchorX, buttons[i].anchorY = 1, 0
-				buttons[i]:setFillColor(48/255, 48/255, 48/255)
+				buttons[i]:setFillColor(34/255, 47/255, 61/255)
 				groupMenu:insert(buttons[i])
 				buttons[i].typeFunction = arrayButtonsFunctions[i][2]
 				buttons[i]:addEventListener("touch",touchTypeFunction)
@@ -375,11 +375,11 @@ function scene_scenes(idProject, nameProjectScenes)
 		buttonRect.idSlot = i
 		arraySlots[i] = buttonRect
 		buttonRect.anchorX = 0
-		buttonRect:setFillColor(0, 71/255, 93/255)
+		buttonRect:setFillColor(34/255, 47/255, 61/255)
 		groupScene:insert(buttonRect)
 		local strokeIcon = display.newRect(buttonRect.x+buttonRect.height*0.9, buttonRect.y, buttonRect.height/1.3, buttonRect.height/1.4)
 		strokeIcon.strokeWidth = 3
-		strokeIcon:setStrokeColor(171/255, 219/255, 241/255)
+		strokeIcon:setStrokeColor(190/255, 205/255, 220/255)
 		strokeIcon:setFillColor(0,0,0,0)
 		groupScene:insert(strokeIcon)
 		local containerIcon = display.newContainer(strokeIcon.width, strokeIcon.height)
@@ -405,14 +405,14 @@ function scene_scenes(idProject, nameProjectScenes)
 			fontSize = app.fontSize0
 		})
 		nameProject.anchorX = 0
-		nameProject:setFillColor(171/255, 219/255, 241/255)
+		nameProject:setFillColor(190/255, 205/255, 220/255)
 		groupScene:insert(nameProject)
 
 		local menuProject = display.newImage("images/menu.png")
 		menuProject.slot = buttonRect
 		menuProject:addEventListener("touch", touchMenuSlot)
 		menuProject.x, menuProject.y, menuProject.width, menuProject.height = buttonRect.x+buttonRect.width/1.11, buttonRect.y, buttonRect.height/4.5, buttonRect.height/4.5
-		menuProject:setFillColor(171/255, 219/255, 241/255)
+		menuProject:setFillColor(190/255, 205/255, 220/255)
 		groupScene:insert(menuProject)
 
 		local menu2Project = display.newImage("images/menu2.png")
@@ -516,11 +516,11 @@ local function touchCirclePlus(event)
 						buttonRect.idSlot = iSlot
 						arraySlots[iSlot] = buttonRect
 						buttonRect.anchorX = 0
-						buttonRect:setFillColor(0, 71/255, 93/255)
+						buttonRect:setFillColor(34/255, 47/255, 61/255)
 						groupScene:insert(buttonRect)
 						local strokeIcon = display.newRect(buttonRect.x+buttonRect.height*0.9, buttonRect.y, buttonRect.height/1.3, buttonRect.height/1.4)
 						strokeIcon.strokeWidth = 3
-						strokeIcon:setStrokeColor(171/255, 219/255, 241/255)
+						strokeIcon:setStrokeColor(190/255, 205/255, 220/255)
 						strokeIcon:setFillColor(0,0,0,0)
 						groupScene:insert(strokeIcon)
 						local containerIcon = display.newContainer(strokeIcon.width, strokeIcon.height)
@@ -546,14 +546,14 @@ local function touchCirclePlus(event)
 							fontSize = app.fontSize0
 						})
 						nameProject.anchorX = 0
-						nameProject:setFillColor(171/255, 219/255, 241/255)
+						nameProject:setFillColor(190/255, 205/255, 220/255)
 						groupScene:insert(nameProject)
 
 						local menuProject = display.newImage("images/menu.png")
 						menuProject.slot = buttonRect
 						menuProject:addEventListener("touch", touchMenuSlot)
 						menuProject.x, menuProject.y, menuProject.width, menuProject.height = buttonRect.x+buttonRect.width/1.11, buttonRect.y, buttonRect.height/4.5, buttonRect.height/4.5
-						menuProject:setFillColor(171/255, 219/255, 241/255)
+						menuProject:setFillColor(190/255, 205/255, 220/255)
 						groupScene:insert(menuProject)
 
 						local menu2Project = display.newImage("images/menu2.png")
@@ -672,7 +672,7 @@ local function touchMenu2CopySlot(event)
 			type="image",
 			filename="images/checkbox_"..(event.target.isCopySlot and 2 or 1)..".png",
 		}
-		event.target:setFillColor(171/255, 219/255, 241/255)
+		event.target:setFillColor(190/255, 205/255, 220/255)
 		transition.to(event.target, {xScale=1, yScale=1, time=200})
 		display.getCurrentStage():setFocus(event.target, nil)
 	end
@@ -699,7 +699,7 @@ for i=1, #scenes do
 		type="image",
 		filename="images/checkbox_1.png",
 	}
-	slot.menu2:setFillColor(171/255, 219/255, 241/255)
+	slot.menu2:setFillColor(190/255, 205/255, 220/255)
 	slot.menu2.x = slot.menu2.x+display.contentWidth/40
 	slot.menu2.isCopySlot = nil
 	slot.menu2:addEventListener("touch", touchMenu2CopySlot)
@@ -751,11 +751,11 @@ for i=1, #scenes do
 		buttonRect.idSlot = i
 		arraySlots[i] = buttonRect
 		buttonRect.anchorX = 0
-		buttonRect:setFillColor(0, 71/255, 93/255)
+		buttonRect:setFillColor(34/255, 47/255, 61/255)
 		groupScene:insert(buttonRect)
 		local strokeIcon = display.newRect(buttonRect.x+buttonRect.height*0.9, buttonRect.y, buttonRect.height/1.3, buttonRect.height/1.4)
 		strokeIcon.strokeWidth = 3
-		strokeIcon:setStrokeColor(171/255, 219/255, 241/255)
+		strokeIcon:setStrokeColor(190/255, 205/255, 220/255)
 		strokeIcon:setFillColor(0,0,0,0)
 		groupScene:insert(strokeIcon)
 		local containerIcon = display.newContainer(strokeIcon.width, strokeIcon.height)
@@ -781,12 +781,12 @@ for i=1, #scenes do
 			fontSize = app.fontSize0
 		})
 		nameProject.anchorX = 0
-		nameProject:setFillColor(171/255, 219/255, 241/255)
+		nameProject:setFillColor(190/255, 205/255, 220/255)
 		groupScene:insert(nameProject)
 
 		local menuProject = display.newImage("images/menu.png")
 		menuProject.x, menuProject.y, menuProject.width, menuProject.height = buttonRect.x+buttonRect.width/1.11, buttonRect.y, buttonRect.height/4.5, buttonRect.height/4.5
-		menuProject:setFillColor(171/255, 219/255, 241/255)
+		menuProject:setFillColor(190/255, 205/255, 220/255)
 		groupScene:insert(menuProject)
 
 		local menu2Project = display.newImage("images/menu2.png")
@@ -1022,7 +1022,7 @@ end
 for i=1, #arrayButtonsFunctions do
 	buttons[i] = display.newRect(0, display.contentWidth/7*(i-1), display.contentWidth/1.5, display.contentWidth/7)
 	buttons[i].anchorX, buttons[i].anchorY = 1, 0
-	buttons[i]:setFillColor(48/255, 48/255, 48/255)
+	buttons[i]:setFillColor(34/255, 47/255, 61/255)
 	groupMenu:insert(buttons[i])
 	buttons[i].typeFunction = arrayButtonsFunctions[i][2]
 	buttons[i]:addEventListener("touch",touchTypeFunction)
@@ -1062,7 +1062,7 @@ for i=1, #arraySlots do
 		type="image",
 		filename="images/checkbox_"..(setIsCopy and 2 or 1)..".png",
 	}
-	slot.menu2:setFillColor(171/255, 219/255, 241/255)
+	slot.menu2:setFillColor(190/255, 205/255, 220/255)
 end
 end
 

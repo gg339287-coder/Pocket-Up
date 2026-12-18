@@ -91,6 +91,10 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
 		fontSize = app.fontSize1
 	})
 	headerBar.anchorX = 0
+	headerBar:setFillColor(238/255, 243/255, 248/255)
+	local headerDivider = display.newRect(CENTER_X, rectTopBar.y+rectTopBar.height, isHorizontal and display.contentHeight or display.contentWidth, 1)
+	headerDivider.anchorY = 0
+	headerDivider:setFillColor(48/255, 68/255, 88/255)
 
 	local buttonMenu = display.newImage("images/menu.png")
 	buttonMenu.x, buttonMenu.y, buttonMenu.width, buttonMenu.height = CENTER_X+(isHorizontal and display.contentHeight or display.contentWidth)/2.3, buttonBack.y, buttonBack.width/1.75, buttonBack.height/1.75
@@ -100,6 +104,7 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
 	buttonMenu:addEventListener("touch",back)
 
 	group:insert(rectTopBar)
+	group:insert(headerDivider)
 	group:insert(buttonBack)
 	group:insert(buttonBack.circleTouch)
 	group:insert(headerBar)

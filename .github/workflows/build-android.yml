@@ -30,9 +30,9 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 45
     env:
-      APP_VERSION_NAME: ${{ inputs.appVersion }}
-      APP_VERSION_CODE: ${{ inputs.appVersionCode }}
-      SOLAR2D_BUILD: ${{ inputs.solar2dBuild }}
+      APP_VERSION_NAME: ${{ inputs.appVersion || '1.0.0' }}
+      APP_VERSION_CODE: ${{ inputs.appVersionCode || '1' }}
+      SOLAR2D_BUILD: ${{ inputs.solar2dBuild || '2026.3739' }}
     steps:
       - name: Check out Frostbyte Engine
         uses: actions/checkout@v4

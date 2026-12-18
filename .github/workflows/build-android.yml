@@ -1,0 +1,124 @@
+name: Build Frostbyte Engine APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      appVersion:
+        description: "Application version"
+        required: true
+        default: "1.0.0"
+        type: string
+      appVersionCode:
+        description: "Android version code"
+        required: true
+        default: "1"
+        type: string
+      solar2dBuild:
+        description: "Solar2D build"
+        required: true
+        default: "2026.3739"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      APP_VERSION_NAME: ${{ inputs.appVersion }}
+      APP_VERSION_CODE: ${{ inputs.appVersionCode }}
+      SOLAR2D_BUILD: ${{ inputs.solar2dBuild }}
+    steps:
+      - name: Check out Frostbyte Engine
+        uses: actions/checkout@v4
+
+      - name: Set up Java for debug signing
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download Solar2D builder
+        shell: bash
+        run: |
+          set -euo pipefail
+          build_number="${SOLAR2D_BUILD##*.}"
+          if [[ ! "$SOLAR2D_BUILD" =~ ^[0-9]{4}\\.[0-9]+$ ]]; then
+            echo "Solar2D build must look like 2026.3739"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/Solar2D"
+          curl -fL --retry 3 \
+            "https://github.com/coronalabs/corona/releases/download/$build_number/Solar2D-macOS-$SOLAR2D_BUILD.dmg" \
+            -o "$RUNNER_TEMP/Solar2D.dmg"
+          hdiutil attach "$RUNNER_TEMP/Solar2D.dmg" -nobrowse -readonly -mountpoint "$RUNNER_TEMP/Solar2D"
+          echo "SOLAR2D_MOUNT=$RUNNER_TEMP/Solar2D" >> "$GITHUB_ENV"
+
+      - name: Create temporary debug signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/frostbyte-debug.keystore" \
+            -storetype JKS \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Frostbyte Debug,O=Frostbyte Studios,C=US"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/frostbyte-debug.keystore" >> "$GITHUB_ENV"
+
+      - name: Build Android APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          builder="$(find "$SOLAR2D_MOUNT" -type f -path '*/CoronaBuilder.app/Contents/MacOS/CoronaBuilder' -print -quit)"
+          if [ -z "$builder" ]; then
+            echo "CoronaBuilder was not found inside the Solar2D disk image."
+            find "$SOLAR2D_MOUNT" -maxdepth 5 -print
+            exit 1
+          fi
+
+          mkdir -p "$GITHUB_WORKSPACE/Output"
+          cat > "$RUNNER_TEMP/frostbyte-recipe.lua" <<'LUA'
+          local root = os.getenv("GITHUB_WORKSPACE")
+          return {
+            appName = "Frostbyte Engine",
+            androidAppPackage = "com.frostbyte.studios.engine",
+            androidStore = "google",
+            platform = "android",
+            appVersion = os.getenv("APP_VERSION_NAME"),
+            androidVersionCode = os.getenv("APP_VERSION_CODE"),
+            projectPath = root,
+            dstPath = root .. "/Output",
+            certificatePath = os.getenv("KEYSTORE_PATH"),
+            keystorePassword = "android",
+            keystoreAlias = "androiddebugkey",
+            keystoreAliasPassword = "android",
+          }
+          LUA
+
+          "$builder" build --lua "$RUNNER_TEMP/frostbyte-recipe.lua"
+          if ! find "$GITHUB_WORKSPACE/Output" -maxdepth 1 -type f -name '*.apk' -print -quit | grep -q .; then
+            echo "Solar2D finished without producing an APK."
+            find "$GITHUB_WORKSPACE/Output" -maxdepth 2 -type f -print
+            exit 1
+          fi
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Frostbyte-Engine-APK
+          path: Output/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Unmount Solar2D
+        if: always()
+        shell: bash
+        run: |
+          if [ -n "${SOLAR2D_MOUNT:-}" ]; then
+            hdiutil detach "$SOLAR2D_MOUNT" -quiet || true
+          fi

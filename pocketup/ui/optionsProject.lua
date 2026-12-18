@@ -208,7 +208,7 @@ inputNote:addEventListener("userInput", editingInput)
 
 local buttonIsAspectRatio = display.newRect(CENTER_X, line3.y+line3.height/2, display.contentWidth, line1.y)
 buttonIsAspectRatio.anchorY=0
-buttonIsAspectRatio:setFillColor(4/255, 34/255, 44/255)
+buttonIsAspectRatio:setFillColor(17/255, 24/255, 39/255)
 miniGroup3:insert(buttonIsAspectRatio)
 local headerAspectRatio = display.newText({
     text=app.words[46],
@@ -224,9 +224,9 @@ headerAspectRatio:setFillColor(1,1,1,0.75)
 miniGroup3:insert(headerAspectRatio)
 local checkboxAspectRatio1 = display.newRoundedRect(display.contentWidth/1.25, headerAspectRatio.y, display.contentWidth/10, display.contentWidth/20, display.contentWidth/20)
 if (optionsProject.aspectRatio) then
-    checkboxAspectRatio1:setFillColor(53/255,91/255,104/255)
+    checkboxAspectRatio1:setFillColor(48/255,68/255,88/255)
 else
-    checkboxAspectRatio1:setFillColor(81/255,101/255,108/255)
+    checkboxAspectRatio1:setFillColor(34/255,47/255,61/255)
 end
 miniGroup3:insert(checkboxAspectRatio1)
 local checkboxAspectRatio2alpha = display.newCircle(checkboxAspectRatio1.x+checkboxAspectRatio1.width/4*(optionsProject.aspectRatio and 1 or -1), checkboxAspectRatio1.y, checkboxAspectRatio1.height*1.25)
@@ -263,11 +263,11 @@ buttonIsAspectRatio:addEventListener("touch", function (event)
         end})
         transition.to(checkboxAspectRatio2, { time=200, x=checkboxAspectRatio1.x+checkboxAspectRatio1.width/4*plusOrMinus, transition=easing.inOutSine})
         if (optionsProject.aspectRatio) then
-            checkboxAspectRatio1:setFillColor(53/255,91/255,104/255)
+            checkboxAspectRatio1:setFillColor(48/255,68/255,88/255)
             checkboxAspectRatio2:setFillColor(190/255, 205/255, 220/255)
             checkboxAspectRatio2alpha:setFillColor(190/255, 205/255, 220/255,0.25)
         else
-            checkboxAspectRatio1:setFillColor(81/255,101/255,108/255)
+            checkboxAspectRatio1:setFillColor(34/255,47/255,61/255)
             checkboxAspectRatio2:setFillColor(185/255,185/255,185/255)
             checkboxAspectRatio2alpha:setFillColor(1,1,1,0.25)
         end
@@ -282,7 +282,7 @@ miniGroup3:insert(line4)
 
 local buttonPublicProject = display.newRect(CENTER_X-display.screenOriginX, line4.y+line4.height, buttonIsAspectRatio.width, buttonIsAspectRatio.height)
 buttonPublicProject.anchorY=0
-buttonPublicProject:setFillColor(4/255, 34/255, 44/255)
+buttonPublicProject:setFillColor(17/255, 24/255, 39/255)
 miniGroup3:insert(buttonPublicProject)
 local headerPublicProject = display.newText(app.words[47], headerName.x, buttonPublicProject.y+buttonPublicProject.height/2, nil, app.fontSize1)
 headerPublicProject.anchorX=0
@@ -295,7 +295,7 @@ miniGroup3:insert(line5)
 
 local buttonExportProject = display.newRect(CENTER_X-display.screenOriginX, line5.y+line5.height, buttonIsAspectRatio.width, buttonIsAspectRatio.height)
 buttonExportProject.anchorY=0
-buttonExportProject:setFillColor(4/255, 34/255, 44/255)
+buttonExportProject:setFillColor(17/255, 24/255, 39/255)
 miniGroup3:insert(buttonExportProject)
 local headerExportProject = display.newText(app.words[48], headerName.x, buttonExportProject.y+buttonExportProject.height/2, nil, app.fontSize1)
 headerExportProject.anchorX=0
@@ -308,7 +308,7 @@ miniGroup3:insert(line6)
 
 local buttonMoreDetails = display.newRect(CENTER_X-display.screenOriginX, line6.y+line6.height, buttonIsAspectRatio.width, buttonIsAspectRatio.height)
 buttonMoreDetails.anchorY=0
-buttonMoreDetails:setFillColor(4/255, 34/255, 44/255)
+buttonMoreDetails:setFillColor(17/255, 24/255, 39/255)
 miniGroup3:insert(buttonMoreDetails)
 local headerMoreDetails = display.newText(app.words[49], headerName.x, buttonMoreDetails.y+buttonMoreDetails.height/2, nil, app.fontSize1)
 headerMoreDetails.anchorX=0
@@ -328,10 +328,10 @@ local function funTouchOption(event)
         event.target:setFillColor(23/255, 91/255, 114/255)
         display.getCurrentStage():setFocus(event.target, event.id)
     elseif (event.phase=="moved") then
-        event.target:setFillColor(4/255, 34/255, 44/255)
+        event.target:setFillColor(17/255, 24/255, 39/255)
         scrollProjects:takeFocus(event)
     else
-        event.target:setFillColor(4/255, 34/255, 44/255)
+        event.target:setFillColor(17/255, 24/255, 39/255)
 
         if (event.target==buttonPublicProject) then
 -- СДЕЛАТЬ ПУБЛИКАЦИЮ ПРОЕ

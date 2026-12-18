@@ -12,7 +12,7 @@ function scene_menu()
         
     end
     local groupScene = display.newGroup()
-    local topBarArray = topBar(groupScene, 'Pocket Up', funMenuObjects, nil, nil)
+    local topBarArray = topBar(groupScene, 'Frostbyte Engine', funMenuObjects, nil, nil)
     topBarArray[2].fill = {
         type='image',
         filename='sprites/icon.png'
@@ -50,7 +50,7 @@ function scene_menu()
     for i = 1, #texts do
         if i < 2 then
             local a = display.newRect(0, 0, display.actualContentWidth, display.actualContentWidth/(#texts/1.5)+100)
-            a:setFillColor(0, 71/255, 93/255)
+            a:setFillColor(34/255, 47/255, 61/255)
             scrollItems:insert(a)
             a.y = y
             a.x = CENTER_X 
@@ -81,7 +81,7 @@ function scene_menu()
             textRecentProjectShadow.x = textRecentProject.x
             textRecentProjectShadow.y = textRecentProject.y+2
             textRecentProjectShadow.alpha = 0
-            text:setFillColor(181/255, 234/255, 248/255)
+            text:setFillColor(238/255, 243/255, 248/255)
             textShadow:setFillColor(0)
             text.y = y-20
             textShadow.x = text.x
@@ -92,7 +92,7 @@ function scene_menu()
 
             local splitter = display.newRect(CENTER_X, y+a.height/2, display.actualContentWidth-70, 2)
             scrollItems:insert(splitter)
-            splitter:setFillColor(4/255, 34/255, 44/255)
+            splitter:setFillColor(17/255, 24/255, 39/255)
             
             arrow.width = arrow.width/4
             arrow.height = arrow.height/4
@@ -102,7 +102,7 @@ function scene_menu()
             y = y + a.height-50
             a:addEventListener('touch', function (event)
                 if event.phase == 'began' then
-                    event.target:setFillColor(23/255,91/255,114/255)
+                    event.target:setFillColor(48/255, 68/255, 88/255)
                     display.getCurrentStage():setFocus(event.target, event.id)
                     --arrow.alpha = 0.5
                 elseif event.phase == 'moved' then
@@ -111,11 +111,11 @@ function scene_menu()
                     -- pass focus back to the scroll view so it can continue scrolling
                     if ( dy > 10 ) then
                         scrollItems:takeFocus( event )
-                        event.target:setFillColor(0, 71/255, 93/255)
+                        event.target:setFillColor(34/255, 47/255, 61/255)
                         --arrow.alpha = 1
                     end
                 elseif event.phase == 'ended' then
-                    event.target:setFillColor(0, 71/255, 93/255)
+                    event.target:setFillColor(34/255, 47/255, 61/255)
                     --arrow.alpha = 1
                     display.getCurrentStage():setFocus(event.target, nil)
                    
@@ -135,7 +135,7 @@ function scene_menu()
             end)
         else
             local a = display.newRect(0, 0, display.actualContentWidth, display.actualContentWidth/(#texts/1.5))
-            a:setFillColor(0, 71/255, 93/255)
+            a:setFillColor(34/255, 47/255, 61/255)
             scrollItems:insert(a)
             a.y = y
             a.x = CENTER_X
@@ -154,7 +154,7 @@ function scene_menu()
             textShadow.x = text.x
             textShadow.y = y+2
             textShadow.alpha = 0
-            text:setFillColor(181/255, 234/255, 248/255)
+            text:setFillColor(238/255, 243/255, 248/255)
             scrollItems:insert(textShadow)
             scrollItems:insert(text)
             scrollItems:insert(icon)
@@ -162,7 +162,7 @@ function scene_menu()
 
             local splitter = display.newRect(CENTER_X, y+a.height/2, display.actualContentWidth-70, 2)
             scrollItems:insert(splitter)
-            splitter:setFillColor(4/255, 34/255, 44/255)
+            splitter:setFillColor(17/255, 24/255, 39/255)
             
             local arrow = display.newImage('images/arrow.png')
             arrow.width = arrow.width/4
@@ -172,7 +172,7 @@ function scene_menu()
             arrow.y = y
             a:addEventListener('touch', function (event)
                 if event.phase == 'began' then
-                    event.target:setFillColor(23/255,91/255,114/255)
+                    event.target:setFillColor(48/255, 68/255, 88/255)
                     display.getCurrentStage():setFocus(event.target, event.id)
                     --arrow.alpha = 0.5
                 elseif event.phase == 'moved' then
@@ -181,11 +181,11 @@ function scene_menu()
                     -- pass focus back to the scroll view so it can continue scrolling
                     if ( dy > 10 ) then
                         scrollItems:takeFocus( event )
-                        event.target:setFillColor(0, 71/255, 93/255)
+                        event.target:setFillColor(34/255, 47/255, 61/255)
                         --arrow.alpha = 1
                     end
                 elseif event.phase == 'ended' then
-                    event.target:setFillColor(0, 71/255, 93/255)
+                    event.target:setFillColor(34/255, 47/255, 61/255)
                     display.getCurrentStage():setFocus(event.target, nil)
                     --arrow.alpha = 1
                     if event.target.i == 3 then

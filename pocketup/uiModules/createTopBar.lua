@@ -25,8 +25,12 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
         contentW, contentH = display.contentHeight, display.contentWidth
     end
 
-    local barHeight = contentW/7.2
-    local rectTopBar = display.newRoundedRect(cx, cy-contentW/2, contentW+24, barHeight+12, 0)
+    -- Anchor the toolbar to the actual top edge, not to a square based on screen width.
+    -- The old contentW/2 calculation left a large blank strip on tall phones.
+    local barHeight = math.max(contentW/7.2, 52)
+    local topY = cy-contentH/2
+    local barCenterY = topY+(barHeight+12)/2
+    local rectTopBar = display.newRoundedRect(cx, topY, contentW, barHeight+12, 0)
     rectTopBar.anchorY = 0
     rectTopBar:setFillColor(13/255, 22/255, 34/255)
 
@@ -34,7 +38,7 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
     accent.anchorY = 0
     accent:setFillColor(56/255, 132/255, 196/255)
 
-    local buttonBack = display.newRoundedRect(cx-contentW/2+barHeight/1.35, rectTopBar.y+barHeight/2, barHeight/1.55, barHeight/1.55, 12)
+    local buttonBack = display.newRoundedRect(cx-contentW/2+barHeight/1.35, barCenterY, barHeight/1.55, barHeight/1.55, 12)
     buttonBack:setFillColor(31/255, 48/255, 67/255)
     buttonBack.isVisible = onTouchBack ~= nil
     local backGlyph = display.newText("‹", buttonBack.x, buttonBack.y-2, nil, barHeight*0.82)

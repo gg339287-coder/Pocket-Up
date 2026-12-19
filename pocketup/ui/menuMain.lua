@@ -30,8 +30,10 @@ function scene_menu()
     groupScene:insert(scrollItems)
 
     local width = display.contentWidth
-    local left = display.screenOriginX + 20
+    local left = CENTER_X - width/2 + 20
     local cardWidth = width - 40
+    local titleSize = math.max(titleSize, 23)
+    local bodySize = math.max(bodySize, 17)
     local y = topBarArray[1].height/2 + 34
     local gap = 16
 
@@ -89,18 +91,18 @@ function scene_menu()
     accent.anchorY = 0
     accent:setFillColor(56/255, 132/255, 196/255)
     scrollItems:insert(accent)
-    addText(scrollItems, "РАБОЧЕЕ ПРОСТРАНСТВО", left + 24, y + 34, app.fontSize2, {112/255, 174/255, 224/255}, cardWidth - 48)
-    addText(scrollItems, "Создавай свои игры", left + 24, y + 82, app.fontSize1*1.35, {245/255, 248/255, 252/255}, cardWidth - 48)
-    addText(scrollItems, "Сцены, объекты и визуальное программирование — в одном месте.", left + 24, y + 128, app.fontSize2, {177/255, 192/255, 208/255}, cardWidth - 56)
+    addText(scrollItems, "РАБОЧЕЕ ПРОСТРАНСТВО", left + 24, y + 34, bodySize, {112/255, 174/255, 224/255}, cardWidth - 48)
+    addText(scrollItems, "Создавай свои игры", left + 24, y + 82, titleSize*1.35, {245/255, 248/255, 252/255}, cardWidth - 48)
+    addText(scrollItems, "Сцены, объекты и визуальное программирование — в одном месте.", left + 24, y + 128, bodySize, {177/255, 192/255, 208/255}, cardWidth - 56)
     y = y + heroHeight + gap
 
     -- Continue project
     if recentProjectName ~= "" then
         local continueHeight = width/3.5
         local continueCard = addCard(CENTER_X, y + continueHeight/2, cardWidth, continueHeight, {25/255, 43/255, 62/255})
-        addText(scrollItems, "ПРОДОЛЖИТЬ", left + 20, y + 25, app.fontSize2, {112/255, 174/255, 224/255}, cardWidth - 40)
-        addText(scrollItems, recentProjectName, left + 20, y + continueHeight/2 + 7, app.fontSize1, {245/255, 248/255, 252/255}, cardWidth - 92)
-        local arrow = display.newText("›", left + cardWidth - 35, y + continueHeight/2 + 3, nil, app.fontSize1*1.7)
+        addText(scrollItems, "ПРОДОЛЖИТЬ", left + 20, y + 25, bodySize, {112/255, 174/255, 224/255}, cardWidth - 40)
+        addText(scrollItems, recentProjectName, left + 20, y + continueHeight/2 + 7, titleSize, {245/255, 248/255, 252/255}, cardWidth - 92)
+        local arrow = display.newText("›", left + cardWidth - 35, y + continueHeight/2 + 3, nil, titleSize*1.7)
         arrow:setFillColor(112/255, 174/255, 224/255)
         scrollItems:insert(arrow)
         continueCard:addEventListener("touch", function(event)
@@ -123,7 +125,7 @@ function scene_menu()
         y = y + continueHeight + gap
     end
 
-    addText(scrollItems, "БИБЛИОТЕКА", left + 4, y + 8, app.fontSize2, {132/255, 151/255, 171/255}, cardWidth)
+    addText(scrollItems, "БИБЛИОТЕКА", left + 4, y + 8, bodySize, {132/255, 151/255, 171/255}, cardWidth)
     y = y + 34
 
     local function addNavigationCard(title, subtitle, symbol, height, callback, featured)
@@ -132,12 +134,12 @@ function scene_menu()
         local iconBack = display.newRoundedRect(left + 36, y + height/2, height/1.65, height/1.65, 13)
         iconBack:setFillColor(featured and 56/255 or 36/255, featured and 132/255 or 55/255, featured and 196/255 or 78/255)
         scrollItems:insert(iconBack)
-        local iconText = display.newText(symbol, iconBack.x, iconBack.y, nil, app.fontSize1*1.25)
+        local iconText = display.newText(symbol, iconBack.x, iconBack.y, nil, titleSize*1.1)
         iconText:setFillColor(1, 1, 1)
         scrollItems:insert(iconText)
-        addText(scrollItems, title, left + 76, y + height/2 - 9, app.fontSize1, {245/255, 248/255, 252/255}, cardWidth - 120)
-        addText(scrollItems, subtitle, left + 76, y + height/2 + 20, app.fontSize2, {164/255, 181/255, 199/255}, cardWidth - 120)
-        local arrow = display.newText("›", left + cardWidth - 25, y + height/2, nil, app.fontSize1*1.5)
+        addText(scrollItems, title, left + 76, y + height/2 - 9, titleSize, {245/255, 248/255, 252/255}, cardWidth - 120)
+        addText(scrollItems, subtitle, left + 76, y + height/2 + 20, bodySize, {164/255, 181/255, 199/255}, cardWidth - 120)
+        local arrow = display.newText("›", left + cardWidth - 25, y + height/2, nil, titleSize*1.5)
         arrow:setFillColor(132/255, 164/255, 194/255)
         scrollItems:insert(arrow)
         card:addEventListener("touch", function(event)
@@ -170,7 +172,7 @@ function scene_menu()
         scene_settings()
     end, false)
 
-    local footer = display.newText("FROSTBYTE STUDIOS  •  GAME CREATION", CENTER_X, y + 22, nil, app.fontSize2*0.85)
+    local footer = display.newText("FROSTBYTE STUDIOS  •  GAME CREATION", CENTER_X, y + 22, nil, bodySize*0.85)
     footer:setFillColor(95/255, 113/255, 132/255)
     scrollItems:insert(footer)
     scrollItems:setScrollHeight(y + 72)

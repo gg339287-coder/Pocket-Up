@@ -27,7 +27,7 @@ end
 CENTER_X = display.contentCenterX
 CENTER_Y = display.screenOriginY+display.contentHeight/2
 
-app.words = require("pocketup.modules.loadLanguage")
+app.words = require("pocketup.modules.loadLanguage")()
 
 display.setDefault( 'minTextureFilter', 'nearest' )
 display.setDefault( 'magTextureFilter', 'nearest' )

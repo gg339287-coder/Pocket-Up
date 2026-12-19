@@ -41,12 +41,12 @@ local arraySlots = {}
 local function touchOpenProject(event)
 	if (event.xStart < CENTER_X+display.contentWidth/2-20) then
 		if (event.phase=="began") then
-			event.target:setFillColor(48/255, 65/255, 82/255)
+			event.target:setFillColor(38/255, 61/255, 86/255)
 		elseif (event.phase=="moved" and (math.abs(event.y-event.yStart)>20 or math.abs(event.x-event.xStart)>20)) then
-			event.target:setFillColor(34/255, 47/255, 61/255)
+			event.target:setFillColor(22/255, 33/255, 48/255)
 			scrollProjects:takeFocus(event)
 		elseif (event.phase~="moved") then
-			event.target:setFillColor(34/255, 47/255, 61/255)
+			event.target:setFillColor(22/255, 33/255, 48/255)
 
 			if (isBackScene=="back") then
 				local infoProject = idsProjects[event.target.idSlot]
@@ -170,13 +170,13 @@ if (event.target.typeFunction=="copy") then
 	local groupScene = display.newGroup()
 	groupScene.y = display.contentWidth/3.75*(iSort-0.5)
 	groupSceneScroll:insert(groupScene)
-	local buttonRect = display.newRect(0, 0, display.contentWidth, display.contentWidth/3.75)
+	local buttonRect = display.newRoundedRect(14, 0, display.contentWidth-28, display.contentWidth/3.75, 14)
 	table.insert(arraySlots, 1, buttonRect)
 	buttonRect.idProject= projects[i][2]
 	buttonRect.idSlot = 1
 	buttonRect.nameProject = projects[i][1]
 	buttonRect.anchorX = 0
-	buttonRect:setFillColor(34/255, 47/255, 61/255)
+	buttonRect:setFillColor(22/255, 33/255, 48/255)
 	groupScene:insert(buttonRect)
 	local strokeIcon = display.newRect(buttonRect.x+buttonRect.height*0.55, buttonRect.y, buttonRect.height/1.3, buttonRect.height/1.4)
 	strokeIcon.strokeWidth = 3
@@ -404,7 +404,7 @@ local function createProjectSlot()
     buttonRect.idSlot = iSort
     buttonRect.nameProject = projects[i][1]
     buttonRect.anchorX = 0
-    buttonRect:setFillColor(34/255, 47/255, 61/255)
+    buttonRect:setFillColor(22/255, 33/255, 48/255)
     groupScene:insert(buttonRect)
     
     local strokeIcon = display.newRect(buttonRect.x + buttonRect.height * 0.55, buttonRect.y, buttonRect.height / 1.3, buttonRect.height / 1.4)
@@ -1210,12 +1210,12 @@ while (is+countCopiedSlot<#projects) do
 		local i = idsProjects[iSort]
 		local groupScene = display.newGroup()
 		groupSceneScroll:insert(groupScene)
-		local buttonRect = display.newRect(0, 0, display.contentWidth, display.contentWidth/3.75)
+		local buttonRect = display.newRoundedRect(14, 0, display.contentWidth-28, display.contentWidth/3.75, 14)
 		table.insert(arraySlots, iSort, buttonRect)
 		buttonRect.idProject= projects[i][2]
 		buttonRect.nameProject = projects[i][1]
 		buttonRect.anchorX = 0
-		buttonRect:setFillColor(34/255, 47/255, 61/255)
+		buttonRect:setFillColor(22/255, 33/255, 48/255)
 		groupScene:insert(buttonRect)
 		local strokeIcon = display.newRect(buttonRect.x+buttonRect.height*0.55, buttonRect.y, buttonRect.height/1.3, buttonRect.height/1.4)
 		strokeIcon.strokeWidth = 3

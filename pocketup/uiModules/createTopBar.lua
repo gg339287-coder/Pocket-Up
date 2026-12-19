@@ -40,12 +40,14 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
 		return(true)
 	end)
 	rectTopBar.anchorY = 0
-	rectTopBar:setFillColor(17/255, 24/255, 39/255)
+	rectTopBar:setFillColor(12/255, 20/255, 32/255)
 	local buttonBack = display.newImage("images/back.png")
 	buttonBack.x, buttonBack.y, buttonBack.width, buttonBack.height = CENTER_X-(isHorizontal and display.contentHeight or display.contentWidth)/2.3,rectTopBar.y+rectTopBar.height/2, rectTopBar.height/1.5, rectTopBar.height/1.5
 	local circleTouchBack = display.newCircle(buttonBack.x, buttonBack.y, buttonBack.height/2)
 	circleTouchBack.alpha, circleTouchBack.xScale, circleTouchBack.yScale = 0, 0.75, 0.75
+	circleTouchBack:setFillColor(56/255, 132/255, 196/255)
 	buttonBack.circleTouch = circleTouchBack
+	buttonBack:setFillColor(220/255, 232/255, 245/255)
 
 	local buttonCheck = display.newImage("images/check.png")
 	buttonCheck.alpha = 0
@@ -53,6 +55,7 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
 	local circleTouchBack = display.newCircle(buttonCheck.x, buttonCheck.y, buttonBack.height/2)
 	circleTouchBack.alpha, circleTouchBack.xScale, circleTouchBack.yScale = 0, 0.75, 0.75
 	buttonCheck.circleTouch = circleTouchBack
+	buttonCheck:setFillColor(220/255, 232/255, 245/255)
 
 	local function back(event)
 	if (event.phase=="began") then
@@ -91,16 +94,17 @@ function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizon
 		fontSize = app.fontSize1
 	})
 	headerBar.anchorX = 0
-	headerBar:setFillColor(238/255, 243/255, 248/255)
+	headerBar:setFillColor(245/255, 248/255, 252/255)
 	local headerDivider = display.newRect(CENTER_X, rectTopBar.y+rectTopBar.height, isHorizontal and display.contentHeight or display.contentWidth, 1)
 	headerDivider.anchorY = 0
-	headerDivider:setFillColor(48/255, 68/255, 88/255)
+	headerDivider:setFillColor(56/255, 132/255, 196/255)
 
 	local buttonMenu = display.newImage("images/menu.png")
 	buttonMenu.x, buttonMenu.y, buttonMenu.width, buttonMenu.height = CENTER_X+(isHorizontal and display.contentHeight or display.contentWidth)/2.3, buttonBack.y, buttonBack.width/1.75, buttonBack.height/1.75
 	local circleTouchBack = display.newCircle(buttonMenu.x, buttonMenu.y, buttonBack.height/2)
 	circleTouchBack.alpha, circleTouchBack.xScale, circleTouchBack.yScale = 0, 0.75, 0.75
 	buttonMenu.circleTouch = circleTouchBack
+	buttonMenu:setFillColor(220/255, 232/255, 245/255)
 	buttonMenu:addEventListener("touch",back)
 
 	group:insert(rectTopBar)

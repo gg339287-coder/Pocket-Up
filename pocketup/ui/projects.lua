@@ -209,7 +209,7 @@ if (event.target.typeFunction=="copy") then
 	groupScene:insert(nameProject)
 
 	local menuProject = display.newImage("images/menu.png")
-	menuProject:addEventListener("touch", touchMenuSlot)
+	-- Touch handling is attached to a larger transparent hit area below.
 	menuProject.x, menuProject.y, menuProject.width, menuProject.height = buttonRect.x+buttonRect.width/1.11, buttonRect.y, buttonRect.height/4.5, buttonRect.height/4.5
 	menuProject:setFillColor(238/255, 243/255, 248/255)
 	groupScene:insert(menuProject)
@@ -226,6 +226,13 @@ if (event.target.typeFunction=="copy") then
 	buttonRect.menu2 = menu2Project
 	menu2Project.slot = buttonRect
 	menuProject.slot = buttonRect
+
+        local menuTouchArea = display.newRoundedRect(menuProject.x, menuProject.y, buttonRect.height/1.6, buttonRect.height/1.6, 8)
+        menuTouchArea:setFillColor(1, 1, 1, 0.01)
+        menuTouchArea.isHitTestable = true
+        menuTouchArea.slot = buttonRect
+        menuTouchArea:addEventListener("touch", touchMenuSlot)
+        groupScene:insert(menuTouchArea)
 
 
 	buttonRect:addEventListener("touch", touchOpenProject)
@@ -448,7 +455,7 @@ local function createProjectSlot()
     groupScene:insert(nameProject)
     
     local menuProject = display.newImage("images/menu.png")
-    menuProject:addEventListener("touch", touchMenuSlot)
+    -- Touch handling is attached to a larger transparent hit area below.
     menuProject.x, menuProject.y, menuProject.width, menuProject.height = buttonRect.x + buttonRect.width / 1.11, buttonRect.y, buttonRect.height / 4.5, buttonRect.height / 4.5
     menuProject:setFillColor(238/255, 243/255, 248/255)
     groupScene:insert(menuProject)
@@ -466,6 +473,13 @@ local function createProjectSlot()
     buttonRect.menu2 = menu2Project
     menu2Project.slot = buttonRect
     menuProject.slot = buttonRect
+
+        local menuTouchArea = display.newRoundedRect(menuProject.x, menuProject.y, buttonRect.height/1.6, buttonRect.height/1.6, 8)
+        menuTouchArea:setFillColor(1, 1, 1, 0.01)
+        menuTouchArea.isHitTestable = true
+        menuTouchArea.slot = buttonRect
+        menuTouchArea:addEventListener("touch", touchMenuSlot)
+        groupScene:insert(menuTouchArea)
     
     buttonRect:addEventListener("touch", touchOpenProject)
     
@@ -1248,7 +1262,7 @@ while (is+countCopiedSlot<#projects) do
 		groupScene:insert(nameProject)
 
 		local menuProject = display.newImage("images/menu.png")
-		menuProject:addEventListener("touch", touchMenuSlot)
+		-- Touch handling is attached to a larger transparent hit area below.
 		menuProject.x, menuProject.y, menuProject.width, menuProject.height = buttonRect.x+buttonRect.width/1.11, buttonRect.y, buttonRect.height/4.5, buttonRect.height/4.5
 		menuProject:setFillColor(238/255, 243/255, 248/255)
 		groupScene:insert(menuProject)
@@ -1265,6 +1279,13 @@ while (is+countCopiedSlot<#projects) do
 		buttonRect.menu2 = menu2Project
 		menu2Project.slot = buttonRect
 		menuProject.slot = buttonRect
+
+        local menuTouchArea = display.newRoundedRect(menuProject.x, menuProject.y, buttonRect.height/1.6, buttonRect.height/1.6, 8)
+        menuTouchArea:setFillColor(1, 1, 1, 0.01)
+        menuTouchArea.isHitTestable = true
+        menuTouchArea.slot = buttonRect
+        menuTouchArea:addEventListener("touch", touchMenuSlot)
+        groupScene:insert(menuTouchArea)
 
 
 		buttonRect:addEventListener("touch", touchOpenProject)

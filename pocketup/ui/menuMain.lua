@@ -198,6 +198,10 @@ function scene_menu()
                     elseif event.target.i == 4 then
                         local link = {104, 116, 116, 112, 115, 58, 47, 47, 119, 119, 119, 46, 121, 111, 117, 116, 117, 98, 101, 46, 99, 111, 109, 47, 104, 97, 115, 104, 116, 97, 103, 47, 112, 111, 99, 107, 101, 116, 117, 112}
                         system.openURL(decodeString(link))
+                    elseif event.target.i == 5 then
+                        isBackScene='back'
+                        display.remove(app.scenes[app.scene][1])
+                        scene_settings()
                     elseif event.target.i == 6 then
                         isBackScene='back'
                         display.remove(app.scenes[app.scene][1])

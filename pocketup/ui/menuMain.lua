@@ -1,4 +1,4 @@
--- Frostbyte Engine: redesigned home screen.
+-- Frostbyte Engine: responsive redesigned home screen.
 -- Navigation and project-opening logic remain compatible with Pocket Up.
 
 local function decodeString(encoded)

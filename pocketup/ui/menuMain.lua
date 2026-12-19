@@ -1,3 +1,6 @@
+-- Frostbyte Engine: redesigned home screen.
+-- Navigation and project-opening logic remain compatible with Pocket Up.
+
 local function decodeString(encoded)
     local decoded = ""
     for _, v in ipairs(encoded) do
@@ -7,211 +10,168 @@ local function decodeString(encoded)
 end
 
 function scene_menu()
-    local funMenuObjects = {}
-    funMenuObjects[1] = function ()
-        
-    end
     local groupScene = display.newGroup()
-    local topBarArray = topBar(groupScene, 'Frostbyte Engine', funMenuObjects, nil, nil)
-    topBarArray[2].fill = {
-        type='image',
-        filename='sprites/icon.png'
-    }
     app.scene = "menu"
     app.scenes[app.scene] = {groupScene}
+
+    local topBarArray = topBar(groupScene, "Frostbyte Engine", nil, nil, nil)
+    topBarArray[4].alpha = 0
+
     local scrollItems = plugins.widget.newScrollView({
-        width=display.contentWidth,
-		height=display.contentHeight-topBarArray[1].height,
-		horizontalScrollDisabled=true,
-		isBounceEnabled=false,
-		hideBackground=true,
+        width = display.contentWidth,
+        height = display.contentHeight - topBarArray[1].height,
+        horizontalScrollDisabled = true,
+        isBounceEnabled = true,
+        hideBackground = true,
     })
-    scrollItems.y = CENTER_Y+topBarArray[1].height/2
-    local texts = {
-        {text = app.words[659], icon='images/continue.png'},
-        {text = app.words[661], icon='images/programs.png'},
-        {text = app.words[660], icon='images/teleg.png'},
-        {text = app.words[662], icon='images/tutorials.png'},
-        {text = app.words[663], icon='images/setting.png'},
-        --{text='Paint Up', icon='images/paint.png'}
-    }
-    local rpn = funsP["получить сохранение"]("lastProject")
-    local recentProjectName = ''
-    local recentProjectId = '0'
-    if rpn ~= '[]' then
-        local t = require 'json'.decode(rpn)
-        recentProjectName = t['name']
-        recentProjectId = t['id']
-    end
-
-   
-
-    local y = display.actualContentWidth/(#texts/1.5)/2+50
-    for i = 1, #texts do
-        if i < 2 then
-            local a = display.newRoundedRect(0, 0, display.actualContentWidth-32, display.actualContentWidth/(#texts/1.5)+100, 18)
-            a:setFillColor(22/255, 33/255, 48/255)
-            scrollItems:insert(a)
-            a.y = y
-            a.x = CENTER_X 
-            local icon = display.newImageRect(texts[i].icon, 128, 128)
-            local arrow = display.newImage('images/arrow.png')
-            --arrow:setFillColor(171/255, 219/255, 241/255)
-            local textShadow = display.newText(texts[i].text, 0, 0, nil, 32)
-            local text = display.newText(texts[i].text, 0, 0, nil, 32)
-            local textRecentProjectShadow = display.newText(recentProjectName, 0, 0, nil, 27)
-            local textRecentProject = display.newText(textRecentProjectShadow.text, 0, 0, nil, 27)
-            print(display.actualContentWidth/20)
-            if string.len(recentProjectName) > display.actualContentWidth/20 then
-                textRecentProjectShadow.text = string.sub(textRecentProjectShadow.text, 1, display.actualContentWidth/20)..'...'
-                textRecentProject.text = textRecentProjectShadow.text
-            end
-
-            icon.y = y
-            icon.x = display.screenOriginX+icon.width/2+15
-            textRecentProjectShadow:setFillColor(0)
-
-            scrollItems:insert(textRecentProjectShadow)
-            scrollItems:insert(textRecentProject)
-            scrollItems:insert(icon)
-
-            text.x = display.screenOriginX+(text.width/2)+158
-            textRecentProject.x = display.screenOriginX+(textRecentProject.width/2)+158
-            textRecentProject.y = y+20
-            textRecentProjectShadow.x = textRecentProject.x
-            textRecentProjectShadow.y = textRecentProject.y+2
-            textRecentProjectShadow.alpha = 0
-            text:setFillColor(238/255, 243/255, 248/255)
-            textShadow:setFillColor(0)
-            text.y = y-20
-            textShadow.x = text.x
-            textShadow.y = text.y+2
-            textShadow.alpha = 0
-            scrollItems:insert(textShadow)
-            scrollItems:insert(text)
-
-            local splitter = display.newRect(CENTER_X, y+a.height/2, display.actualContentWidth-70, 2)
-            scrollItems:insert(splitter)
-            splitter:setFillColor(12/255, 20/255, 32/255)
-            
-            arrow.width = arrow.width/4
-            arrow.height = arrow.height/4
-            scrollItems:insert(arrow)
-            arrow.x = display.actualContentWidth-arrow.width
-            arrow.y = y
-            y = y + a.height-50
-            a:addEventListener('touch', function (event)
-                if event.phase == 'began' then
-                    event.target:setFillColor(38/255, 61/255, 86/255)
-                    display.getCurrentStage():setFocus(event.target, event.id)
-                    --arrow.alpha = 0.5
-                elseif event.phase == 'moved' then
-                    local dy = math.abs( ( event.y - event.yStart ) )
-                    -- If the touch on the button has moved more than 10 pixels,
-                    -- pass focus back to the scroll view so it can continue scrolling
-                    if ( dy > 10 ) then
-                        scrollItems:takeFocus( event )
-                        event.target:setFillColor(22/255, 33/255, 48/255)
-                        --arrow.alpha = 1
-                    end
-                elseif event.phase == 'ended' then
-                    event.target:setFillColor(22/255, 33/255, 48/255)
-                    --arrow.alpha = 1
-                    display.getCurrentStage():setFocus(event.target, nil)
-                   
-                    if recentProjectName ~= '' then
-                        isBackScene='back'
-                        display.remove(app.scenes[app.scene][1])
-                        local scenesToProject = plugins.json.decode(funsP["получить сохранение"](recentProjectId.."/scenes"))
-                        app.idProject = recentProjectId
-                        app.nmProject = recentProjectName
-                        scene_objects(recentProjectId.."/scene_"..scenesToProject[1][2].."/objects", recentProjectName, scenesToProject[1])
-                    else
-                        funsP["вызвать уведомление"](app.words[664])
-                    end
-                    
-                end
-                return 1
-            end)
-        else
-            local a = display.newRoundedRect(0, 0, display.actualContentWidth-32, display.actualContentWidth/(#texts/1.5), 18)
-            a:setFillColor(22/255, 33/255, 48/255)
-            scrollItems:insert(a)
-            a.y = y
-            a.x = CENTER_X
-            local icon = display.newImageRect(texts[i].icon, 128, 128)
-            
-            local textShadow = display.newText(texts[i].text, 0, 0, nil, 32)
-            
-            local text = display.newText(texts[i].text, 0, 0, nil, 32)
-            textShadow.x = text.x
-            textShadow.y = y-17
-            textShadow:setFillColor(0)
-            text.x = display.screenOriginX+(text.width/2)+158
-            text.y = y
-            icon.y = y
-            icon.x = display.screenOriginX+icon.width/2+15
-            textShadow.x = text.x
-            textShadow.y = y+2
-            textShadow.alpha = 0
-            text:setFillColor(238/255, 243/255, 248/255)
-            scrollItems:insert(textShadow)
-            scrollItems:insert(text)
-            scrollItems:insert(icon)
-            a.i = i
-
-            local splitter = display.newRect(CENTER_X, y+a.height/2, display.actualContentWidth-70, 2)
-            scrollItems:insert(splitter)
-            splitter:setFillColor(12/255, 20/255, 32/255)
-            
-            local arrow = display.newImage('images/arrow.png')
-            arrow.width = arrow.width/4
-            arrow.height = arrow.height/4
-            scrollItems:insert(arrow)
-            arrow.x = display.actualContentWidth-arrow.width
-            arrow.y = y
-            a:addEventListener('touch', function (event)
-                if event.phase == 'began' then
-                    event.target:setFillColor(38/255, 61/255, 86/255)
-                    display.getCurrentStage():setFocus(event.target, event.id)
-                    --arrow.alpha = 0.5
-                elseif event.phase == 'moved' then
-                    local dy = math.abs( ( event.y - event.yStart ) )
-                    -- If the touch on the button has moved more than 10 pixels,
-                    -- pass focus back to the scroll view so it can continue scrolling
-                    if ( dy > 10 ) then
-                        scrollItems:takeFocus( event )
-                        event.target:setFillColor(22/255, 33/255, 48/255)
-                        --arrow.alpha = 1
-                    end
-                elseif event.phase == 'ended' then
-                    event.target:setFillColor(22/255, 33/255, 48/255)
-                    display.getCurrentStage():setFocus(event.target, nil)
-                    --arrow.alpha = 1
-                    if event.target.i == 3 then
-                        local link = {104, 116, 116, 112, 115, 58, 47, 47, 116, 46, 109, 101, 47, 112, 111, 99, 107, 101, 116, 95, 117, 112, 95, 99, 104, 97, 116}
-                        system.openURL(decodeString(link))
-                    elseif event.target.i == 2 then
-                        isBackScene='back'
-                        display.remove(app.scenes[app.scene][1])
-                        scene_projects()
-                    elseif event.target.i == 4 then
-                        local link = {104, 116, 116, 112, 115, 58, 47, 47, 119, 119, 119, 46, 121, 111, 117, 116, 117, 98, 101, 46, 99, 111, 109, 47, 104, 97, 115, 104, 116, 97, 103, 47, 112, 111, 99, 107, 101, 116, 117, 112}
-                        system.openURL(decodeString(link))
-                    elseif event.target.i == 5 then
-                        isBackScene='back'
-                        display.remove(app.scenes[app.scene][1])
-                        scene_settings()
-                    elseif event.target.i == 6 then
-                        isBackScene='back'
-                        display.remove(app.scenes[app.scene][1])
-                        scene_paint()
-                    end
-                end
-                return 1
-            end)
-            y = y + a.height
-        end 
-    end
+    scrollItems.x = CENTER_X
+    scrollItems.anchorY = 0
+    scrollItems.y = topBarArray[1].y + topBarArray[1].height
     groupScene:insert(scrollItems)
+
+    local width = display.contentWidth
+    local left = display.screenOriginX + 20
+    local cardWidth = width - 40
+    local y = topBarArray[1].height/2 + 34
+    local gap = 16
+
+    local function addText(parent, value, x, yy, size, color, maxWidth)
+        local item = display.newText({
+            text = value,
+            x = x,
+            y = yy,
+            width = maxWidth,
+            fontSize = size,
+            align = "left"
+        })
+        item.anchorX = 0
+        item:setFillColor(color[1], color[2], color[3])
+        parent:insert(item)
+        return item
+    end
+
+    local function addCard(x, yy, w, h, color)
+        local card = display.newRoundedRect(x, yy, w, h, 18)
+        card:setFillColor(color[1], color[2], color[3])
+        card.strokeWidth = 1
+        card:setStrokeColor(48/255, 67/255, 88/255)
+        scrollItems:insert(card)
+        return card
+    end
+
+    local function openRecentProject(projectId, projectName)
+        local scenesData = plugins.json.decode(funsP["получить сохранение"](projectId .. "/scenes"))
+        if scenesData == nil or scenesData[1] == nil then
+            funsP["вызвать уведомление"]("Не удалось открыть последний проект")
+            return
+        end
+        isBackScene = "back"
+        display.remove(app.scenes[app.scene][1])
+        app.idProject = projectId
+        app.nmProject = projectName
+        scene_objects(projectId .. "/scene_" .. scenesData[1][2] .. "/objects", projectName, scenesData[1])
+    end
+
+    local lastProjectRaw = funsP["получить сохранение"]("lastProject")
+    local recentProjectName, recentProjectId = "", "0"
+    if lastProjectRaw ~= "[]" and lastProjectRaw ~= nil then
+        local ok, recent = pcall(function() return require("json").decode(lastProjectRaw) end)
+        if ok and type(recent) == "table" then
+            recentProjectName = recent.name or ""
+            recentProjectId = recent.id or "0"
+        end
+    end
+
+    -- Welcome panel
+    local heroHeight = width/2.55
+    local hero = addCard(CENTER_X, y + heroHeight/2, cardWidth, heroHeight, {17/255, 29/255, 44/255})
+    local accent = display.newRoundedRect(left + 5, y + 24, 5, heroHeight - 48, 3)
+    accent.anchorY = 0
+    accent:setFillColor(56/255, 132/255, 196/255)
+    scrollItems:insert(accent)
+    addText(scrollItems, "РАБОЧЕЕ ПРОСТРАНСТВО", left + 24, y + 34, app.fontSize2, {112/255, 174/255, 224/255}, cardWidth - 48)
+    addText(scrollItems, "Создавай свои игры", left + 24, y + 82, app.fontSize1*1.35, {245/255, 248/255, 252/255}, cardWidth - 48)
+    addText(scrollItems, "Сцены, объекты и визуальное программирование — в одном месте.", left + 24, y + 128, app.fontSize2, {177/255, 192/255, 208/255}, cardWidth - 56)
+    y = y + heroHeight + gap
+
+    -- Continue project
+    if recentProjectName ~= "" then
+        local continueHeight = width/3.5
+        local continueCard = addCard(CENTER_X, y + continueHeight/2, cardWidth, continueHeight, {25/255, 43/255, 62/255})
+        addText(scrollItems, "ПРОДОЛЖИТЬ", left + 20, y + 25, app.fontSize2, {112/255, 174/255, 224/255}, cardWidth - 40)
+        addText(scrollItems, recentProjectName, left + 20, y + continueHeight/2 + 7, app.fontSize1, {245/255, 248/255, 252/255}, cardWidth - 92)
+        local arrow = display.newText("›", left + cardWidth - 35, y + continueHeight/2 + 3, nil, app.fontSize1*1.7)
+        arrow:setFillColor(112/255, 174/255, 224/255)
+        scrollItems:insert(arrow)
+        continueCard:addEventListener("touch", function(event)
+            if event.phase == "began" then
+                display.getCurrentStage():setFocus(event.target, event.id)
+                event.target:setFillColor(34/255, 57/255, 81/255)
+            elseif event.phase == "moved" then
+                if math.abs(event.y-event.yStart) > 12 then
+                    scrollItems:takeFocus(event)
+                end
+            elseif event.phase == "ended" then
+                display.getCurrentStage():setFocus(event.target, nil)
+                event.target:setFillColor(25/255, 43/255, 62/255)
+                if math.abs(event.y-event.yStart) < 18 then
+                    openRecentProject(recentProjectId, recentProjectName)
+                end
+            end
+            return true
+        end)
+        y = y + continueHeight + gap
+    end
+
+    addText(scrollItems, "БИБЛИОТЕКА", left + 4, y + 8, app.fontSize2, {132/255, 151/255, 171/255}, cardWidth)
+    y = y + 34
+
+    local function addNavigationCard(title, subtitle, symbol, height, callback, featured)
+        local card = addCard(CENTER_X, y + height/2, cardWidth, height,
+            featured and {31/255, 65/255, 94/255} or {22/255, 35/255, 51/255})
+        local iconBack = display.newRoundedRect(left + 36, y + height/2, height/1.65, height/1.65, 13)
+        iconBack:setFillColor(featured and 56/255 or 36/255, featured and 132/255 or 55/255, featured and 196/255 or 78/255)
+        scrollItems:insert(iconBack)
+        local iconText = display.newText(symbol, iconBack.x, iconBack.y, nil, app.fontSize1*1.25)
+        iconText:setFillColor(1, 1, 1)
+        scrollItems:insert(iconText)
+        addText(scrollItems, title, left + 76, y + height/2 - 9, app.fontSize1, {245/255, 248/255, 252/255}, cardWidth - 120)
+        addText(scrollItems, subtitle, left + 76, y + height/2 + 20, app.fontSize2, {164/255, 181/255, 199/255}, cardWidth - 120)
+        local arrow = display.newText("›", left + cardWidth - 25, y + height/2, nil, app.fontSize1*1.5)
+        arrow:setFillColor(132/255, 164/255, 194/255)
+        scrollItems:insert(arrow)
+        card:addEventListener("touch", function(event)
+            if event.phase == "began" then
+                display.getCurrentStage():setFocus(event.target, event.id)
+                event.target:setFillColor(38/255, 57/255, 78/255)
+            elseif event.phase == "moved" then
+                if math.abs(event.y-event.yStart) > 12 then
+                    scrollItems:takeFocus(event)
+                end
+            elseif event.phase == "ended" then
+                display.getCurrentStage():setFocus(event.target, nil)
+                event.target:setFillColor(featured and 31/255 or 22/255, featured and 65/255 or 35/255, featured and 94/255 or 51/255)
+                if math.abs(event.y-event.yStart) < 18 then callback() end
+            end
+            return true
+        end)
+        y = y + height + 12
+    end
+
+    addNavigationCard(app.words[661], "Открыть, создать и упорядочить игры", "▦", width/3.65, function()
+        isBackScene = "back"
+        display.remove(app.scenes[app.scene][1])
+        scene_projects()
+    end, true)
+
+    addNavigationCard("Настройки", "Параметры редактора и проектов", "⚙", width/3.65, function()
+        isBackScene = "back"
+        display.remove(app.scenes[app.scene][1])
+        scene_settings()
+    end, false)
+
+    local footer = display.newText("FROSTBYTE STUDIOS  •  GAME CREATION", CENTER_X, y + 22, nil, app.fontSize2*0.85)
+    footer:setFillColor(95/255, 113/255, 132/255)
+    scrollItems:insert(footer)
+    scrollItems:setScrollHeight(y + 72)
 end

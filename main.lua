@@ -144,7 +144,7 @@ listFiles = {
     "projects","objects","scenes","menuMain","mainScene","optionsProject",
     "scripts","categoriesScripts","categoryScripts","redactorFormulas",
     "redactorArrayFormulas", "spriteViewer", "readySprites","sceneRedactorHitbox",
-    "visualPosition","buildApk","userAgreement"
+    "visualPosition","buildApk","settingsScreen","userAgreement"
 }
 -- if IsBuild then
 --     listFiles = {"projects", "mainScene"}

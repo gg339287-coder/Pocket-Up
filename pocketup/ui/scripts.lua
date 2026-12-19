@@ -20,12 +20,13 @@ function scene_scripts(headerBar, pathObject, infoSceneObjects)
     local funBackObjects = {}
     local topBarArray = topBar(groupScene, headerBar, funMenuObjects, funCheckObjects, funBackObjects)
     local switchBar = display.newImage("images/barSwitch.png")
+    switchBar:setFillColor(18/255, 31/255, 46/255)
     switchBar.width = display.contentWidth
     switchBar.x, switchBar.y, switchBar.anchorY = CENTER_X, topBarArray[1].y + topBarArray[1].height, 0
     groupScene:insert(switchBar)
     local switchBarRect = display.newRect(CENTER_X - display.contentWidth / 2 + display.contentWidth / 8,
         switchBar.y + switchBar.height, switchBar.width / 4, switchBar.height / 20)
-    switchBarRect:setFillColor(171 / 255, 219 / 255, 241 / 255)
+    switchBarRect:setFillColor(56 / 255, 132 / 255, 196 / 255)
     switchBarRect.anchorY = 1
     groupScene:insert(switchBarRect)
 

@@ -1,84 +1,91 @@
 -- Frostbyte Engine settings screen.
--- This screen only exposes settings already supported by the original project.
+-- Existing Pocket Up preference storage is retained.
 
 function scene_settings()
     local groupScene = display.newGroup()
     app.scene = "settings"
     app.scenes[app.scene] = {groupScene}
 
-    local back = {}
-    back[1] = function ()
+    local back = {function()
         display.remove(groupScene)
         scene_menu()
-    end
-
+    end}
     local topBarArray = topBar(groupScene, "Настройки", nil, nil, back)
 
-    local function makeLabel(value, x, y, width, size)
-        local label = display.newText({
+    local width = display.contentWidth
+    local left = display.screenOriginX + 20
+    local cardWidth = width - 40
+    local y = topBarArray[1].y + topBarArray[1].height + width/6
+
+    local function label(value, x, yy, size, color, maxWidth)
+        local object = display.newText({
             text = value,
             x = x,
-            y = y,
-            width = width,
-            fontSize = size or app.fontSize1,
+            y = yy,
+            width = maxWidth,
+            fontSize = size,
             align = "left"
         })
-        label.anchorX = 0
-        label:setFillColor(238/255, 243/255, 248/255)
-        groupScene:insert(label)
-        return label
+        object.anchorX = 0
+        object:setFillColor(color[1], color[2], color[3])
+        groupScene:insert(object)
+        return object
     end
 
-    local y = topBarArray[1].y + topBarArray[1].height + display.contentWidth/7
-    local card = display.newRoundedRect(CENTER_X, y + display.contentWidth/7, display.contentWidth - 32, display.contentWidth/2.8, 16)
-    card:setFillColor(22/255, 33/255, 48/255)
+    label("ПЕРСОНАЛИЗАЦИЯ", left + 4, y, app.fontSize2, {112/255, 174/255, 224/255}, cardWidth)
+    y = y + 34
+
+    local cardHeight = width/2.7
+    local card = display.newRoundedRect(CENTER_X, y + cardHeight/2, cardWidth, cardHeight, 18)
+    card:setFillColor(20/255, 34/255, 50/255)
+    card.strokeWidth = 1
+    card:setStrokeColor(48/255, 67/255, 88/255)
     groupScene:insert(card)
 
-    makeLabel("Сортировка проектов", 28, y, display.contentWidth - 56, app.fontSize1)
-    local description = display.newText({
-        text = "Сначала показывать недавно открытые проекты",
-        x = 28,
-        y = y + display.contentWidth/9,
-        width = display.contentWidth - 56,
-        fontSize = app.fontSize2,
-        align = "left"
-    })
-    description.anchorX = 0
-    description:setFillColor(170/255, 185/255, 202/255)
-    groupScene:insert(description)
+    label("Сортировка проектов", left + 20, y + 34, app.fontSize1, {245/255, 248/255, 252/255}, cardWidth - 40)
+    label("Недавно открытые проекты будут выше в списке.", left + 20, y + 76, app.fontSize2, {166/255, 183/255, 201/255}, cardWidth - 40)
 
     local enabled = funsP["прочитать сс сохранение"]("наличие сортировки проектов") == "true"
-    local stateText = display.newText({
-        text = enabled and "Включена" or "Выключена",
-        x = display.contentWidth - 92,
-        y = y + display.contentWidth/4.5,
-        fontSize = app.fontSize2,
-        align = "right"
-    })
-    stateText.anchorX = 1
-    stateText:setFillColor(170/255, 205/255, 235/255)
+    local switchX = left + cardWidth - 48
+    local switchY = y + cardHeight - 42
+    local switchTrack = display.newRoundedRect(switchX, switchY, 54, 30, 15)
+    switchTrack:setFillColor(enabled and 56/255 or 65/255, enabled and 132/255 or 78/255, enabled and 196/255 or 94/255)
+    groupScene:insert(switchTrack)
+
+    local switchKnob = display.newCircle(enabled and switchX + 12 or switchX - 12, switchY, 10)
+    switchKnob:setFillColor(245/255, 248/255, 252/255)
+    groupScene:insert(switchKnob)
+
+    local stateText = display.newText(enabled and "Включено" or "Выключено", left + 20, switchY, nil, app.fontSize2)
+    stateText.anchorX = 0
+    stateText:setFillColor(166/255, 183/255, 201/255)
     groupScene:insert(stateText)
 
-    local toggle = display.newRoundedRect(CENTER_X, y + display.contentWidth/4.5, display.contentWidth - 56, display.contentWidth/10, 12)
-    toggle:setFillColor(38/255, 61/255, 86/255)
-    toggle.alpha = 0.01
-    toggle.isHitTestable = true
-    toggle:addEventListener("tap", function ()
+    local function toggleSort()
         enabled = not enabled
         funsP["записать сс сохранение"]("наличие сортировки проектов", tostring(enabled))
-        stateText.text = enabled and "Включена" or "Выключена"
+        switchTrack:setFillColor(enabled and 56/255 or 65/255, enabled and 132/255 or 78/255, enabled and 196/255 or 94/255)
+        switchKnob.x = enabled and switchX + 12 or switchX - 12
+        stateText.text = enabled and "Включено" or "Выключено"
+    end
+    switchTrack:addEventListener("tap", function() toggleSort(); return true end)
+    switchKnob:addEventListener("tap", function() toggleSort(); return true end)
+    card:addEventListener("tap", function(event)
+        if math.abs(event.x - switchX) < 70 then toggleSort() end
         return true
     end)
-    groupScene:insert(toggle)
 
-    local note = display.newText({
-        text = "Изменение применяется при следующем открытии списка проектов.",
-        x = CENTER_X,
-        y = card.y + card.height/2 + display.contentWidth/10,
-        width = display.contentWidth - 48,
-        fontSize = app.fontSize2,
-        align = "center"
-    })
-    note:setFillColor(145/255, 160/255, 178/255)
-    groupScene:insert(note)
+    y = y + cardHeight + width/7
+    label("О ДВИЖКЕ", left + 4, y, app.fontSize2, {112/255, 174/255, 224/255}, cardWidth)
+    y = y + 34
+
+    local aboutHeight = width/3.5
+    local about = display.newRoundedRect(CENTER_X, y + aboutHeight/2, cardWidth, aboutHeight, 18)
+    about:setFillColor(20/255, 34/255, 50/255)
+    about.strokeWidth = 1
+    about:setStrokeColor(48/255, 67/255, 88/255)
+    groupScene:insert(about)
+    label("Frostbyte Engine", left + 20, y + 34, app.fontSize1, {245/255, 248/255, 252/255}, cardWidth - 40)
+    label("Редактор игр от Frostbyte Studios", left + 20, y + 72, app.fontSize2, {166/255, 183/255, 201/255}, cardWidth - 40)
+    label("Основа: Pocket Up • Версия интерфейса 1.0", left + 20, y + 102, app.fontSize2*0.9, {115/255, 135/255, 156/255}, cardWidth - 40)
 end

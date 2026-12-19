@@ -1167,9 +1167,24 @@ arrayAllButtonsFunctions["copyAll"] = arrayAllButtonsFunctions["copy"]
 arrayAllButtonsFunctions["deleteAll"] = arrayAllButtonsFunctions["delete"]
 
 functionsMenu["startlanguage"] = function ()
-	--print(app.words[615])
-	funsP['записать сохранение']('selectLanguage', app.words[615])
-	os.exit()
+	-- Save the selected language, reload the dictionary, and rebuild this screen.
+	-- Do not terminate the Android process: os.exit() looks like an app crash.
+	local selectedLanguage = app.words[615]
+	if selectedLanguage ~= "English" and selectedLanguage ~= "Русский" then
+		return
+	end
+	funsP['записать сохранение']('selectLanguage', selectedLanguage)
+	local ok, words = pcall(function()
+		return require("pocketup.modules.loadLanguage")()
+	end)
+	if not ok or type(words) ~= "table" then
+		print("Frostbyte language reload failed: " .. tostring(words))
+		return
+	end
+	app.words = words
+	display.remove(app.scenes[app.scene][1])
+	display.remove(app.scenes[app.scene][2])
+	scene_projects()
 end
 
 functionsMenu['startuserAgreement'] = function()

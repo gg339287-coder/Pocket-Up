@@ -49,18 +49,18 @@ function scene_menu()
     local y = display.actualContentWidth/(#texts/1.5)/2+50
     for i = 1, #texts do
         if i < 2 then
-            local a = display.newRect(0, 0, display.actualContentWidth, display.actualContentWidth/(#texts/1.5)+100)
-            a:setFillColor(34/255, 47/255, 61/255)
+            local a = display.newRoundedRect(0, 0, display.actualContentWidth-32, display.actualContentWidth/(#texts/1.5)+100, 18)
+            a:setFillColor(22/255, 33/255, 48/255)
             scrollItems:insert(a)
             a.y = y
             a.x = CENTER_X 
             local icon = display.newImageRect(texts[i].icon, 128, 128)
             local arrow = display.newImage('images/arrow.png')
             --arrow:setFillColor(171/255, 219/255, 241/255)
-            local textShadow = display.newText(texts[i].text, 0, 0, nil, 35)
-            local text = display.newText(texts[i].text, 0, 0, nil, 35)
-            local textRecentProjectShadow = display.newText(recentProjectName, 0, 0, nil, 30)
-            local textRecentProject = display.newText(textRecentProjectShadow.text, 0, 0, nil, 30)
+            local textShadow = display.newText(texts[i].text, 0, 0, nil, 32)
+            local text = display.newText(texts[i].text, 0, 0, nil, 32)
+            local textRecentProjectShadow = display.newText(recentProjectName, 0, 0, nil, 27)
+            local textRecentProject = display.newText(textRecentProjectShadow.text, 0, 0, nil, 27)
             print(display.actualContentWidth/20)
             if string.len(recentProjectName) > display.actualContentWidth/20 then
                 textRecentProjectShadow.text = string.sub(textRecentProjectShadow.text, 1, display.actualContentWidth/20)..'...'
@@ -92,7 +92,7 @@ function scene_menu()
 
             local splitter = display.newRect(CENTER_X, y+a.height/2, display.actualContentWidth-70, 2)
             scrollItems:insert(splitter)
-            splitter:setFillColor(17/255, 24/255, 39/255)
+            splitter:setFillColor(12/255, 20/255, 32/255)
             
             arrow.width = arrow.width/4
             arrow.height = arrow.height/4
@@ -102,7 +102,7 @@ function scene_menu()
             y = y + a.height-50
             a:addEventListener('touch', function (event)
                 if event.phase == 'began' then
-                    event.target:setFillColor(48/255, 68/255, 88/255)
+                    event.target:setFillColor(38/255, 61/255, 86/255)
                     display.getCurrentStage():setFocus(event.target, event.id)
                     --arrow.alpha = 0.5
                 elseif event.phase == 'moved' then
@@ -111,11 +111,11 @@ function scene_menu()
                     -- pass focus back to the scroll view so it can continue scrolling
                     if ( dy > 10 ) then
                         scrollItems:takeFocus( event )
-                        event.target:setFillColor(34/255, 47/255, 61/255)
+                        event.target:setFillColor(22/255, 33/255, 48/255)
                         --arrow.alpha = 1
                     end
                 elseif event.phase == 'ended' then
-                    event.target:setFillColor(34/255, 47/255, 61/255)
+                    event.target:setFillColor(22/255, 33/255, 48/255)
                     --arrow.alpha = 1
                     display.getCurrentStage():setFocus(event.target, nil)
                    
@@ -134,16 +134,16 @@ function scene_menu()
                 return 1
             end)
         else
-            local a = display.newRect(0, 0, display.actualContentWidth, display.actualContentWidth/(#texts/1.5))
-            a:setFillColor(34/255, 47/255, 61/255)
+            local a = display.newRoundedRect(0, 0, display.actualContentWidth-32, display.actualContentWidth/(#texts/1.5), 18)
+            a:setFillColor(22/255, 33/255, 48/255)
             scrollItems:insert(a)
             a.y = y
             a.x = CENTER_X
             local icon = display.newImageRect(texts[i].icon, 128, 128)
             
-            local textShadow = display.newText(texts[i].text, 0, 0, nil, 35)
+            local textShadow = display.newText(texts[i].text, 0, 0, nil, 32)
             
-            local text = display.newText(texts[i].text, 0, 0, nil, 35)
+            local text = display.newText(texts[i].text, 0, 0, nil, 32)
             textShadow.x = text.x
             textShadow.y = y-17
             textShadow:setFillColor(0)
@@ -162,7 +162,7 @@ function scene_menu()
 
             local splitter = display.newRect(CENTER_X, y+a.height/2, display.actualContentWidth-70, 2)
             scrollItems:insert(splitter)
-            splitter:setFillColor(17/255, 24/255, 39/255)
+            splitter:setFillColor(12/255, 20/255, 32/255)
             
             local arrow = display.newImage('images/arrow.png')
             arrow.width = arrow.width/4
@@ -172,7 +172,7 @@ function scene_menu()
             arrow.y = y
             a:addEventListener('touch', function (event)
                 if event.phase == 'began' then
-                    event.target:setFillColor(48/255, 68/255, 88/255)
+                    event.target:setFillColor(38/255, 61/255, 86/255)
                     display.getCurrentStage():setFocus(event.target, event.id)
                     --arrow.alpha = 0.5
                 elseif event.phase == 'moved' then
@@ -181,11 +181,11 @@ function scene_menu()
                     -- pass focus back to the scroll view so it can continue scrolling
                     if ( dy > 10 ) then
                         scrollItems:takeFocus( event )
-                        event.target:setFillColor(34/255, 47/255, 61/255)
+                        event.target:setFillColor(22/255, 33/255, 48/255)
                         --arrow.alpha = 1
                     end
                 elseif event.phase == 'ended' then
-                    event.target:setFillColor(34/255, 47/255, 61/255)
+                    event.target:setFillColor(22/255, 33/255, 48/255)
                     display.getCurrentStage():setFocus(event.target, nil)
                     --arrow.alpha = 1
                     if event.target.i == 3 then

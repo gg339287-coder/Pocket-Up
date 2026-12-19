@@ -1,120 +1,108 @@
--- создание верхнего бара с заголовком, кнопкой назад и меню
-
---[[ данные отправляемые в функцию topBar
-group - группа, к которой привяжется верхний бар
-idWord - заголовок. строка(string) или число(number. id элемента из массива app.words);
-onTouchMenu - вызывает функцию при нажатии на меню
-onTouchCheck - вызывает функцию при нажатии на галочку
-onTouchBack - функция, вызываемая при нажатии на кнопку назад(не важно, системную или ту что в баре)
-]]
-
--- получаемые данные это массив объектов созданных для верхнего бара
+-- Frostbyte Engine navigation bar.
+-- Callback behavior is intentionally kept compatible with the original editor.
 
 funBack = nil
 local function funBackListener(event)
-	if ((event.keyName=="back" or event.keyName=="deleteBack" or event.keyName=="escape") and funBack~=nil and event.phase=="up") then
-		funBack[1]("systemBack")
-		return(true)
-	end
+    if ((event.keyName=="back" or event.keyName=="deleteBack" or event.keyName=="escape") and funBack~=nil and event.phase=="up") then
+        funBack[1]("systemBack")
+        return true
+    end
 end
 Runtime:addEventListener("key", funBackListener)
 
 function topBar(group, idWord, onTouchMenu, onTouchCheck, onTouchBack, isHorizontal)
-	if (onTouchBack~=nil) then
-		funBack = onTouchBack
-	else
-		funBack = nil
-	end
-	local CENTER_X = CENTER_X
-	local CENTER_Y = CENTER_Y
-	if (isHorizontal) then
-		CENTER_X, CENTER_Y = CENTER_Y, CENTER_X
-	end
-	local rectTopBar = display.newRect(CENTER_X, CENTER_Y-(isHorizontal and display.contentWidth or display.contentHeight)/2, (isHorizontal and display.contentHeight or display.contentWidth), display.contentWidth/6.5)
-	rectTopBar:addEventListener("touch", function(event)
-		if (event.phase == "began") then
-			display.getCurrentStage():setFocus(event.target, event.id)
-		elseif (event.phase~="moved") then
-			display.getCurrentStage():setFocus(event.target, nil)
-		end
-		return(true)
-	end)
-	rectTopBar.anchorY = 0
-	rectTopBar:setFillColor(12/255, 20/255, 32/255)
-	local buttonBack = display.newImage("images/back.png")
-	buttonBack.x, buttonBack.y, buttonBack.width, buttonBack.height = CENTER_X-(isHorizontal and display.contentHeight or display.contentWidth)/2.3,rectTopBar.y+rectTopBar.height/2, rectTopBar.height/1.5, rectTopBar.height/1.5
-	local circleTouchBack = display.newCircle(buttonBack.x, buttonBack.y, buttonBack.height/2)
-	circleTouchBack.alpha, circleTouchBack.xScale, circleTouchBack.yScale = 0, 0.75, 0.75
-	circleTouchBack:setFillColor(56/255, 132/255, 196/255)
-	buttonBack.circleTouch = circleTouchBack
-	buttonBack:setFillColor(220/255, 232/255, 245/255)
+    if onTouchBack ~= nil then
+        funBack = onTouchBack
+    else
+        funBack = nil
+    end
 
-	local buttonCheck = display.newImage("images/check.png")
-	buttonCheck.alpha = 0
-	buttonCheck.x, buttonCheck.y, buttonCheck.width, buttonCheck.height = CENTER_X+(isHorizontal and display.contentHeight or display.contentWidth)/2.3-buttonBack.width/1.75*2.5, buttonBack.y, buttonBack.width/1.75, buttonBack.height/1.75
-	local circleTouchBack = display.newCircle(buttonCheck.x, buttonCheck.y, buttonBack.height/2)
-	circleTouchBack.alpha, circleTouchBack.xScale, circleTouchBack.yScale = 0, 0.75, 0.75
-	buttonCheck.circleTouch = circleTouchBack
-	buttonCheck:setFillColor(220/255, 232/255, 245/255)
+    local cx, cy = CENTER_X, CENTER_Y
+    local contentW = display.contentWidth
+    local contentH = display.contentHeight
+    if isHorizontal then
+        cx, cy = CENTER_Y, CENTER_X
+        contentW, contentH = display.contentHeight, display.contentWidth
+    end
 
-	local function back(event)
-	if (event.phase=="began") then
-		transition.to(event.target.circleTouch, {alpha=0.25, xScale=1, yScale=1, time=100})
-	elseif (event.phase=="moved") then
-		transition.to(event.target.circleTouch, {alpha=0, xScale=0.75, yScale=0.75, time=100})
-	else
-		transition.to(event.target.circleTouch, {alpha=0, xScale=0.75, yScale=0.75, time=100})
+    local barHeight = contentW/7.2
+    local rectTopBar = display.newRoundedRect(cx, cy-contentW/2, contentW+24, barHeight+12, 0)
+    rectTopBar.anchorY = 0
+    rectTopBar:setFillColor(13/255, 22/255, 34/255)
 
+    local accent = display.newRect(cx, rectTopBar.y+rectTopBar.height-2, contentW, 2)
+    accent.anchorY = 0
+    accent:setFillColor(56/255, 132/255, 196/255)
 
-		if (event.target==buttonBack) then
-			if (onTouchBack~=nil) then
-				onTouchBack[1]()
-			end
-		elseif (event.target==buttonCheck) then
-			if (onTouchCheck~=nil) then
-				onTouchCheck[1]()
-			end
-		else
-			if (onTouchMenu~=nil) then
-				onTouchMenu[1]()
-			end
-		end
+    local buttonBack = display.newRoundedRect(cx-contentW/2+barHeight/1.35, rectTopBar.y+barHeight/2, barHeight/1.55, barHeight/1.55, 12)
+    buttonBack:setFillColor(31/255, 48/255, 67/255)
+    buttonBack.isVisible = onTouchBack ~= nil
+    local backGlyph = display.newText("‹", buttonBack.x, buttonBack.y-2, nil, barHeight*0.82)
+    backGlyph:setFillColor(230/255, 239/255, 248/255)
+    backGlyph.isVisible = onTouchBack ~= nil
 
-	end
-	return(true)
-	end
-	buttonBack:addEventListener("touch",back)
-	buttonCheck:addEventListener("touch",back)
-	local headerBar = display.newText({
-		text = type(idWord)=="number" and app.words[idWord] or idWord,
-		x = buttonBack.x+buttonBack.width,
-		y = buttonBack.y,
-		width = display.contentWidth/1.4,
-		height = app.fontSize0*1.1,
-		fontSize = app.fontSize1
-	})
-	headerBar.anchorX = 0
-	headerBar:setFillColor(245/255, 248/255, 252/255)
-	local headerDivider = display.newRect(CENTER_X, rectTopBar.y+rectTopBar.height, isHorizontal and display.contentHeight or display.contentWidth, 1)
-	headerDivider.anchorY = 0
-	headerDivider:setFillColor(56/255, 132/255, 196/255)
+    local buttonCheck = display.newRoundedRect(cx+contentW/2-barHeight*1.35, buttonBack.y, barHeight/1.55, barHeight/1.55, 12)
+    buttonCheck:setFillColor(31/255, 48/255, 67/255)
+    buttonCheck.isVisible = onTouchCheck ~= nil
+    local checkGlyph = display.newText("✓", buttonCheck.x, buttonCheck.y, nil, barHeight*0.38)
+    checkGlyph:setFillColor(230/255, 239/255, 248/255)
+    checkGlyph.isVisible = onTouchCheck ~= nil
 
-	local buttonMenu = display.newImage("images/menu.png")
-	buttonMenu.x, buttonMenu.y, buttonMenu.width, buttonMenu.height = CENTER_X+(isHorizontal and display.contentHeight or display.contentWidth)/2.3, buttonBack.y, buttonBack.width/1.75, buttonBack.height/1.75
-	local circleTouchBack = display.newCircle(buttonMenu.x, buttonMenu.y, buttonBack.height/2)
-	circleTouchBack.alpha, circleTouchBack.xScale, circleTouchBack.yScale = 0, 0.75, 0.75
-	buttonMenu.circleTouch = circleTouchBack
-	buttonMenu:setFillColor(220/255, 232/255, 245/255)
-	buttonMenu:addEventListener("touch",back)
+    local headerBar = display.newText({
+        text = type(idWord)=="number" and app.words[idWord] or idWord,
+        x = onTouchBack ~= nil and (buttonBack.x+buttonBack.width/2+12) or (cx-contentW/2+22),
+        y = buttonBack.y,
+        width = contentW-(onTouchBack ~= nil and barHeight*2.7 or barHeight*1.1),
+        height = app.fontSize0*1.2,
+        fontSize = app.fontSize1,
+        align = "left"
+    })
+    headerBar.anchorX = 0
+    headerBar:setFillColor(245/255, 248/255, 252/255)
 
-	group:insert(rectTopBar)
-	group:insert(headerDivider)
-	group:insert(buttonBack)
-	group:insert(buttonBack.circleTouch)
-	group:insert(headerBar)
-	group:insert(buttonMenu)
-	group:insert(buttonMenu.circleTouch)
-	group:insert(buttonCheck)
-	group:insert(buttonCheck.circleTouch)
-	return({rectTopBar, buttonBack, headerBar, buttonMenu, buttonCheck})
+    local buttonMenu = display.newRoundedRect(cx+contentW/2-barHeight/1.35, buttonBack.y, barHeight/1.55, barHeight/1.55, 12)
+    buttonMenu:setFillColor(31/255, 48/255, 67/255)
+    buttonMenu.isVisible = onTouchMenu ~= nil
+    local menuGlyph = display.newText("···", buttonMenu.x, buttonMenu.y-4, nil, barHeight*0.36)
+    menuGlyph:setFillColor(230/255, 239/255, 248/255)
+    menuGlyph.isVisible = onTouchMenu ~= nil
+
+    local function touchAction(event)
+        if event.phase == "began" then
+            display.getCurrentStage():setFocus(event.target, event.id)
+            event.target.alpha = 0.72
+        elseif event.phase == "moved" then
+            event.target.alpha = 1
+        elseif event.phase == "ended" then
+            display.getCurrentStage():setFocus(event.target, nil)
+            event.target.alpha = 1
+            if event.target == buttonBack or event.target == backGlyph then
+                if onTouchBack ~= nil then onTouchBack[1]() end
+            elseif event.target == buttonCheck or event.target == checkGlyph then
+                if onTouchCheck ~= nil then onTouchCheck[1]() end
+            elseif event.target == buttonMenu or event.target == menuGlyph then
+                if onTouchMenu ~= nil then onTouchMenu[1]() end
+            end
+        end
+        return true
+    end
+
+    buttonBack:addEventListener("touch", touchAction)
+    backGlyph:addEventListener("touch", touchAction)
+    buttonCheck:addEventListener("touch", touchAction)
+    checkGlyph:addEventListener("touch", touchAction)
+    buttonMenu:addEventListener("touch", touchAction)
+    menuGlyph:addEventListener("touch", touchAction)
+
+    group:insert(rectTopBar)
+    group:insert(accent)
+    group:insert(buttonBack)
+    group:insert(backGlyph)
+    group:insert(headerBar)
+    group:insert(buttonMenu)
+    group:insert(menuGlyph)
+    group:insert(buttonCheck)
+    group:insert(checkGlyph)
+
+    return {rectTopBar, buttonBack, headerBar, buttonMenu, buttonCheck}
 end

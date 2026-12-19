@@ -32,8 +32,8 @@ function scene_menu()
     local width = display.contentWidth
     local left = CENTER_X - width/2 + 20
     local cardWidth = width - 40
-    local titleSize = math.max(titleSize, 23)
-    local bodySize = math.max(bodySize, 17)
+    local titleSize = math.max(app.fontSize1, 23)
+    local bodySize = math.max(app.fontSize2, 17)
     local y = topBarArray[1].height/2 + 34
     local gap = 16
 

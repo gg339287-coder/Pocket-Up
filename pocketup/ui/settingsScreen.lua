@@ -15,8 +15,8 @@ function scene_settings()
     local width = display.contentWidth
     local left = CENTER_X - width/2 + 20
     local cardWidth = width - 40
-    local titleSize = math.max(titleSize, 23)
-    local bodySize = math.max(bodySize, 17)
+    local titleSize = math.max(app.fontSize1, 23)
+    local bodySize = math.max(app.fontSize2, 17)
     local y = topBarArray[1].y + topBarArray[1].height + width/12
 
     local function label(value, x, yy, size, color, maxWidth)
